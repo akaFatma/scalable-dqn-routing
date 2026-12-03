@@ -1,0 +1,66 @@
+# Python bytecode and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test, lint, type-check, and coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Notebook and editor state
+.ipynb_checkpoints/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration, credentials, and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Training artifacts and raw experiment output
+runs/
+checkpoints/
+logs/
+wandb/
+tensorboard/
+results/raw/
+results/tmp/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Temporary data, profiling output, and crash dumps
+data/tmp/
+scratch/
+*.prof
+*.lprof
+core
+core.*
+*.tmp
+*.temp

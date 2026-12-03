@@ -1,0 +1,3 @@
+agent:
+  architecture: dueling
+  action_masking: false

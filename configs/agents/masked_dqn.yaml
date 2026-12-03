@@ -1,0 +1,3 @@
+agent:
+  architecture: mlp
+  action_masking: true
