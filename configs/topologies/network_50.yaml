@@ -1,4 +1,0 @@
-environment:
-  num_nodes: 50
-  topology: random_connected
-  average_degree: 4
