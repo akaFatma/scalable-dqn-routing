@@ -1,0 +1,4 @@
+# Shared settings for every experiment. Add a value here only once the team
+# has decided it.
+
+sizes: [10, 20, 50]   # number of nodes, required by the subject

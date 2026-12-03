@@ -1,3 +1,0 @@
-# Tests
-
-`test_smoke.py` checks package metadata and the YAML experiment matrix. Add behavior tests alongside each implementation feature; do not create placeholder tests for algorithms that do not exist. Planned tests include topology connectivity, action masks, invalid action handling, reward calculation, episode termination/truncation and loop prevention, replay behavior, Bellman targets, terminal transitions, Dueling output dimensions, Dijkstra correctness, and reproducibility across seeded runs. Run `python -m pytest` or `make test` from an environment with the development dependencies installed.
