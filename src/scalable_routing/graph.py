@@ -1,29 +1,34 @@
+"""Deterministic network and link-delay construction for baseline V0."""
+
 import networkx as nx
 import numpy as np
 
 
-def make_graph(n_nodes: int, avg_degree: float, delay_min: float, delay_max: float, seed: int):
-    """Connected random graph with ~avg_degree neighbours per node.
+def make_graph(n_nodes: int, cfg: dict):
+    """Build the connected Watts–Strogatz topology and assign undirected delays.
 
-    Built as a random spanning tree (guarantees connectivity) plus random extra edges.
-    Each edge gets a base delay ~ Uniform(delay_min, delay_max) in G[u][v]["base"].
-    Same (n_nodes, seed) -> same graph.
+    The same topology seed is used at every size. Link delays are sampled once per
+    undirected edge; both directed queues therefore share the same latency.
     """
-    rng = np.random.default_rng(seed)
-    perm = rng.permutation(n_nodes)
-    G = nx.Graph()
-    G.add_nodes_from(range(n_nodes))
-    for i in range(1, n_nodes):
-        j = int(rng.integers(0, i))
-        G.add_edge(int(perm[i]), int(perm[j]))
+    if n_nodes < 5:
+        raise ValueError("Watts–Strogatz k=4 requires at least five nodes")
+    topo, links = cfg["topology"], cfg["links"]
+    graph = nx.connected_watts_strogatz_graph(
+        n_nodes, topo["k"], topo["p"], seed=topo["seed"]
+    )
+    rng = np.random.default_rng(links["seed"])
+    low, high = links["latency_range"]
+    for u, v in sorted(graph.edges()):
+        graph[u][v]["latency"] = int(rng.integers(low, high + 1))
+    return graph
 
-    max_edges = n_nodes * (n_nodes - 1) // 2
-    target = min(max(n_nodes - 1, round(n_nodes * avg_degree / 2)), max_edges)
-    while G.number_of_edges() < target:
-        u, v = (int(x) for x in rng.integers(0, n_nodes, size=2))
-        if u != v and not G.has_edge(u, v):
-            G.add_edge(u, v)
 
-    for u, v in G.edges():
-        G[u][v]["base"] = float(rng.uniform(delay_min, delay_max))
-    return G
+def mean_shortest_path_hops(graph) -> float:
+    """Mean hop count over every ordered pair, using latency-weighted paths."""
+    hops = dict(nx.all_pairs_dijkstra_path(graph, weight="latency"))
+    n = graph.number_of_nodes()
+    return float(
+        np.mean(
+            [len(hops[u][v]) - 1 for u in range(n) for v in range(n) if u != v]
+        )
+    )

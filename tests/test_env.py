@@ -2,10 +2,8 @@ import networkx as nx
 import numpy as np
 import pytest
 
-from scalable_routing.baselines import dijkstra_policy, make_random_policy
 from scalable_routing.config import load_config
 from scalable_routing.env import RoutingEnv
-from scalable_routing.evaluation import evaluate, make_scenarios, summarize
 from scalable_routing.graph import make_graph
 
 
@@ -14,66 +12,86 @@ def cfg():
     return load_config()
 
 
-@pytest.mark.parametrize("n", [10, 20, 50])
-def test_graph_connected_with_expected_degree(cfg, n):
-    g = cfg["graph"]
-    G = make_graph(n, g["avg_degree"], g["delay_min"], g["delay_max"], g["seed"])
-    assert nx.is_connected(G)
-    assert abs(2 * G.number_of_edges() / n - g["avg_degree"]) < 0.5
-    assert all(g["delay_min"] <= d["base"] <= g["delay_max"] for _, _, d in G.edges(data=True))
+@pytest.mark.parametrize("n_nodes", [10, 20, 50])
+def test_fixed_watts_strogatz_graph_is_connected_and_reproducible(cfg, n_nodes):
+    first = make_graph(n_nodes, cfg)
+    second = make_graph(n_nodes, cfg)
+    assert nx.is_connected(first)
+    assert set(first.edges) == set(second.edges)
+    assert all(1 <= d["latency"] <= 5 for _, _, d in first.edges(data=True))
+    assert all(first[u][v]["latency"] == second[u][v]["latency"] for u, v in first.edges)
 
 
-def test_obs_shape_and_mask(cfg):
+def test_observation_uses_3n_plus_2_and_minus_one_for_non_neighbors(cfg):
     env = RoutingEnv(cfg, 10)
-    obs, info = env.reset(seed=0)
-    assert obs.shape == (40,) and obs.dtype == np.float32
-    assert obs.min() >= 0.0 and obs.max() <= 1.0
-    assert np.array_equal(info["action_mask"], env.adj[env.cur])
-    assert info["action_mask"].sum() >= 1
+    decisions, _ = env.reset(seed=5, load=0.0)
+    assert decisions == []
+    env._new_packet(0, 1)
+    obs = env._observation(env._packets[0])
+    assert obs.shape == (32,)
+    row = obs[20:30]
+    assert np.all(row[list(set(range(10)) - set(env.neighbors[0]))] == -1.0)
+    assert np.all(row[list(env.neighbors[0])] == 0.0)
+    assert obs[-2:].tolist() == [0.0, 0.0]
 
 
-def test_invalid_action_wastes_a_step(cfg):
+def test_invalid_action_is_held_for_one_slot_and_penalized(cfg):
     env = RoutingEnv(cfg, 10)
-    env.reset(seed=0, options={"src": 0, "dst": 5, "load_seed": 1})
-    invalid = int(np.flatnonzero(~env.adj[0])[0])  # a non-neighbour (self included)
-    _, r, term, _, info = env.step(invalid)
-    assert env.cur == 0 and info["invalid"] and r == -env.invalid_delay
-    assert info["n_invalid"] == 1 and not term
+    env.reset(seed=3, load=0.0)
+    env._new_packet(0, 1)
+    packet = env._packets[0]
+    obs = env._observation(packet)
+    env._decisions = [{"packet_id": 0, "observation": obs}]
+    invalid = next(i for i in range(10) if i not in env.neighbors[0])
+    decisions, transitions, info = env.step({0: invalid})
+    assert len(decisions) == 1 and decisions[0]["packet_id"] == 0
+    assert transitions[0]["reward"] == pytest.approx(-2 / 320)
+    assert transitions[0]["elapsed_slots"] == 1
+    assert info["invalid_actions"] == 1
+    assert decisions[0]["observation"][-1] == pytest.approx(1 / 320)
 
 
-def test_scenario_is_reproducible_and_independent_of_actions(cfg):
-    env1, env2 = RoutingEnv(cfg, 10), RoutingEnv(cfg, 10)
-    opt = {"src": 0, "dst": 5, "load_seed": 42}
-    env1.reset(options=opt)
-    env2.reset(options=opt)
-    assert np.allclose(env1.rho, env2.rho)
-    valid = int(np.flatnonzero(env1.adj[0])[0])
-    invalid = int(np.flatnonzero(~env2.adj[0])[0])
-    env1.step(valid)
-    env2.step(invalid)  # different action, same background load trajectory
-    assert np.allclose(env1.rho, env2.rho)
-
-
-def test_hop_limit_truncates(cfg):
+def test_valid_hop_completes_on_arrival_with_elapsed_slot_reward(cfg):
     env = RoutingEnv(cfg, 10)
-    env.reset(options={"src": 0, "dst": 5, "load_seed": 0})
-    invalid = int(np.flatnonzero(~env.adj[0])[0])
-    for i in range(env.max_hops):
-        _, _, term, trunc, info = env.step(invalid)
-    assert trunc and not term and not info["delivered"]
+    env.reset(seed=7, load=0.0)
+    dst = env.neighbors[0][0]
+    env._new_packet(0, dst)
+    env._decisions = [{"packet_id": 0, "observation": env._observation(env._packets[0])}]
+    latency = env.latency[(0, dst)]
+    _, transitions, info = env.step({0: dst})
+    while not transitions:
+        _, transitions, info = env.step({})
+    assert transitions[0]["terminal"]
+    assert transitions[0]["elapsed_slots"] == latency
+    assert transitions[0]["reward"] == pytest.approx(-latency / 320)
+    assert info["delivered"] == 1
 
 
-def test_dijkstra_delivers_and_beats_random(cfg):
-    env = RoutingEnv(cfg, 10)
-    sc = make_scenarios(10, 30, seed=7)
-    ref = evaluate(env, dijkstra_policy, sc)
-    rnd = evaluate(env, make_random_policy(0), sc)
-    s_ref, s_rnd = summarize(ref), summarize(rnd, ref)
-    assert s_ref["delivery_rate"] == 1.0
-    assert s_ref["invalid_rate"] == 0.0
-    assert s_rnd["gap_pct"] > 20.0  # random is clearly worse than the oracle
+def test_full_link_buffer_tail_drops_later_packet(cfg):
+    short_cfg = {**cfg, "links": {**cfg["links"], "buffer": 1}}
+    env = RoutingEnv(short_cfg, 10)
+    env.reset(seed=8, load=0.0)
+    neighbor = env.neighbors[0][0]
+    for _ in range(2):
+        env._new_packet(0, 9)
+    env._decisions = [
+        {"packet_id": pid, "observation": env._observation(packet)}
+        for pid, packet in sorted(env._packets.items())
+    ]
+    _, transitions, info = env.step({0: neighbor, 1: neighbor})
+    dropped = [transition for transition in transitions if transition["drop_reason"] == "buffer"]
+    assert len(dropped) == 1
+    assert dropped[0]["terminal"]
+    assert dropped[0]["reward"] == pytest.approx(-1.0)
+    assert info["drops"]["buffer"] == 1
 
 
-def test_scenarios_fixed_by_seed():
-    assert make_scenarios(10, 5, 3) == make_scenarios(10, 5, 3)
-    assert make_scenarios(10, 5, 3) != make_scenarios(10, 5, 4)
+def test_episode_truncation_discards_unfinished_transitions(cfg):
+    short_cfg = {**cfg, "episode": {**cfg["episode"], "length": 1}}
+    env = RoutingEnv(short_cfg, 10)
+    env.reset(seed=2, load=0.0)
+    env._new_packet(0, 1)
+    env._decisions = [{"packet_id": 0, "observation": env._observation(env._packets[0])}]
+    _, transitions, info = env.step({0: next(iter(env.neighbors[0]))})
+    assert info["episode_done"]
+    assert transitions == []

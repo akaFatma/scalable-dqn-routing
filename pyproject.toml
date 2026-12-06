@@ -5,17 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "scalable-dqn-routing"
 version = "0.1.0"
-description = "DQN variants for hop-by-hop packet routing on growing networks."
+description = "Baseline DQN for hop-by-hop packet routing on growing networks."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
   "torch>=2.2",
-  "gymnasium>=0.29",
   "networkx>=3.2",
   "numpy>=1.26",
   "PyYAML>=6.0",
   "pandas>=2.1",
-  "matplotlib>=3.8",
 ]
 
 [project.optional-dependencies]

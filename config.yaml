@@ -1,48 +1,57 @@
-# Version 0 configuration. Everything that defines the MDP lives here, so that
-# all variants (baseline DQN, masked DQN, later improvements) share the same environment.
+# Baseline DQN V0. Shared by the simulator, training, and evaluation.
+sizes: [10, 20, 50]
 
-seed: 0
+topology:
+  generator: watts_strogatz
+  k: 4
+  p: 0.1
+  seed: 42
 
-graph:
-  seed: 123            # one fixed graph per size (10 / 20 / 50), same seed for everyone
-  avg_degree: 3.5
-  delay_min: 1.0       # base delay of a link ~ Uniform(delay_min, delay_max)
-  delay_max: 5.0
+links:
+  latency_range: [1, 5]
+  capacity: 1
+  buffer: 20
+  seed: 100
 
-load:                  # background traffic = external, evolves in time (one tick per hop)
-  mu_min: 0.1          # each link has its own long-run mean utilisation rho in [mu_min, mu_max]
-  mu_max: 0.6
-  mean_reversion: 0.15
-  noise_std: 0.05
-  peak_prob: 0.02      # probability per link and per tick of a traffic spike
-  peak_height: 0.35
-  rho_max: 0.9
+traffic:
+  model: mmpp2
+  mean_duration:
+    normal: 400
+    burst: 100
+  burst_multiplier: 2
+  loads: [0.2, 0.5, 0.8]
+  train_seed_offset: 10000
+  test_seeds: [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
 
-env:
-  max_hops_factor: 4         # hop limit = factor * N (safeguard -> truncated, we keep bootstrapping)
-  invalid_delay_factor: 2.0  # a wasted step (non-neighbour chosen) costs factor * (max possible hop delay)
+episode:
+  length: 2000
+  ttl: 64
+  max_lifetime: 320
+  warmup: 320
 
-dqn:
-  hidden: 128
+reward:
+  invalid_alpha: 1.0
+  drop_penalty: 320
+  scale: 320
+
+agent:
+  output: per_node
+  masking: false
+  hidden: [128, 128]
+
+training:
   gamma: 0.99
-  lr: 0.001
+  optimizer: rmsprop
+  lr: 0.00025
+  loss: huber
+  grad_clip: 10
+  replay_size: 100000
   batch_size: 64
-  buffer_size: 50000
-  learning_starts: 1000
-  train_freq: 1
-  target_update: 500   # hard update of the target network every K steps
-  eps_start: 1.0
-  eps_end: 0.05
-  eps_decay_frac: 0.5  # epsilon decays linearly during this fraction of training
-  reward_scale: 0.1    # rewards are multiplied by this before learning (argmax unchanged)
-  grad_clip: 10.0
-
-train:
-  total_steps: 50000
-  eval_every: 5000
-  n_val: 20
-
-eval:
-  n_test: 100
-  test_seed: 10000     # test scenarios: same for every method
-  val_seed: 20000
+  train_every: 4
+  target_update: 1000
+  epsilon:
+    start: 1.0
+    end: 0.05
+    decay_fraction: 0.3
+  episodes: 50
+  seeds: [1, 2, 3]
