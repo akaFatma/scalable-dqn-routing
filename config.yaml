@@ -1,4 +1,48 @@
-# Shared settings for every experiment. Add a value here only once the team
-# has decided it.
+# Version 0 configuration. Everything that defines the MDP lives here, so that
+# all variants (baseline DQN, masked DQN, later improvements) share the same environment.
 
-sizes: [10, 20, 50]   # number of nodes, required by the subject
+seed: 0
+
+graph:
+  seed: 123            # one fixed graph per size (10 / 20 / 50), same seed for everyone
+  avg_degree: 3.5
+  delay_min: 1.0       # base delay of a link ~ Uniform(delay_min, delay_max)
+  delay_max: 5.0
+
+load:                  # background traffic = external, evolves in time (one tick per hop)
+  mu_min: 0.1          # each link has its own long-run mean utilisation rho in [mu_min, mu_max]
+  mu_max: 0.6
+  mean_reversion: 0.15
+  noise_std: 0.05
+  peak_prob: 0.02      # probability per link and per tick of a traffic spike
+  peak_height: 0.35
+  rho_max: 0.9
+
+env:
+  max_hops_factor: 4         # hop limit = factor * N (safeguard -> truncated, we keep bootstrapping)
+  invalid_delay_factor: 2.0  # a wasted step (non-neighbour chosen) costs factor * (max possible hop delay)
+
+dqn:
+  hidden: 128
+  gamma: 0.99
+  lr: 0.001
+  batch_size: 64
+  buffer_size: 50000
+  learning_starts: 1000
+  train_freq: 1
+  target_update: 500   # hard update of the target network every K steps
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_decay_frac: 0.5  # epsilon decays linearly during this fraction of training
+  reward_scale: 0.1    # rewards are multiplied by this before learning (argmax unchanged)
+  grad_clip: 10.0
+
+train:
+  total_steps: 50000
+  eval_every: 5000
+  n_val: 20
+
+eval:
+  n_test: 100
+  test_seed: 10000     # test scenarios: same for every method
+  val_seed: 20000
