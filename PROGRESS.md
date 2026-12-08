@@ -1,15 +1,4 @@
-# Implémentation et résultats du projet
-
-## Objectif
-
-Le projet compare quatre variantes de DQN pour le routage d'un paquet sur des
-réseaux de 10, 20 et 50 nœuds. La question étudiée est la capacité du modèle à
-garder de bonnes performances quand le nombre de nœuds augmente.
-
-Le code exécutable est rassemblé dans [colab_training.ipynb](colab_training.ipynb).
-Les cellules contiennent la configuration, l'environnement, les agents, les
-références, l'entraînement, l'évaluation et les figures. Les fichiers
-`results/*_final.json` contiennent les résultats individuels sauvegardés.
+# What's implemented so far
 
 ## Environnement
 
