@@ -1,0 +1,542 @@
+[
+  {
+    "variant": "v0",
+    "n_nodes": 10,
+    "metric": "mean_delay",
+    "mean": 6.511306827693731,
+    "std": 0.030743868527376168,
+    "train_time_s_mean": 152.60159489499998,
+    "n_params": 21898
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 10,
+    "metric": "delivery_rate",
+    "mean": 1.0,
+    "std": 0.0,
+    "train_time_s_mean": 152.60159489499998,
+    "n_params": 21898
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 10,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 152.60159489499998,
+    "n_params": 21898
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 10,
+    "metric": "oracle_gap_mean",
+    "mean": 0.014826944614961734,
+    "std": 0.004254807820429747,
+    "train_time_s_mean": 152.60159489499998,
+    "n_params": 21898
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 10,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": -0.01038062942309983,
+    "std": 0.0037680506669778148,
+    "train_time_s_mean": 152.60159489499998,
+    "n_params": 21898
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 20,
+    "metric": "mean_delay",
+    "mean": 9.41698044897265,
+    "std": 0.1906012486853911,
+    "train_time_s_mean": 154.68117099033338,
+    "n_params": 27028
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 20,
+    "metric": "delivery_rate",
+    "mean": 0.9986666666666667,
+    "std": 0.0023094010767585054,
+    "train_time_s_mean": 154.68117099033338,
+    "n_params": 27028
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 20,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 154.68117099033338,
+    "n_params": 27028
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 20,
+    "metric": "oracle_gap_mean",
+    "mean": 0.0316360908368028,
+    "std": 0.01575939176745926,
+    "train_time_s_mean": 154.68117099033338,
+    "n_params": 27028
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 20,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": 0.011155534903972008,
+    "std": 0.01536351834407396,
+    "train_time_s_mean": 154.68117099033338,
+    "n_params": 27028
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 50,
+    "metric": "mean_delay",
+    "mean": 13.569710504579929,
+    "std": 1.3680939984325868,
+    "train_time_s_mean": 175.38819601199984,
+    "n_params": 42418
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 50,
+    "metric": "delivery_rate",
+    "mean": 0.25566666666666665,
+    "std": 0.0639557138442949,
+    "train_time_s_mean": 175.38819601199984,
+    "n_params": 42418
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 50,
+    "metric": "invalid_action_rate",
+    "mean": 0.007629529752753943,
+    "std": 0.0026080789652891696,
+    "train_time_s_mean": 175.38819601199984,
+    "n_params": 42418
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 50,
+    "metric": "oracle_gap_mean",
+    "mean": 0.3011066115988919,
+    "std": 0.11926015577316366,
+    "train_time_s_mean": 175.38819601199984,
+    "n_params": 42418
+  },
+  {
+    "variant": "v0",
+    "n_nodes": 50,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": 0.27638190232893667,
+    "std": 0.1171507737334242,
+    "train_time_s_mean": 175.38819601199984,
+    "n_params": 42418
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 10,
+    "metric": "mean_delay",
+    "mean": 6.478112853691758,
+    "std": 0.0026050010088097078,
+    "train_time_s_mean": 155.7633515926665,
+    "n_params": 21898
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 10,
+    "metric": "delivery_rate",
+    "mean": 1.0,
+    "std": 0.0,
+    "train_time_s_mean": 155.7633515926665,
+    "n_params": 21898
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 10,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 155.7633515926665,
+    "n_params": 21898
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 10,
+    "metric": "oracle_gap_mean",
+    "mean": 0.010267036178157373,
+    "std": 0.0005156243356073723,
+    "train_time_s_mean": 155.7633515926665,
+    "n_params": 21898
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 10,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": -0.014408686763007302,
+    "std": 0.0006333781416470956,
+    "train_time_s_mean": 155.7633515926665,
+    "n_params": 21898
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 20,
+    "metric": "mean_delay",
+    "mean": 9.220869126681102,
+    "std": 0.02130350227656844,
+    "train_time_s_mean": 156.93647528200017,
+    "n_params": 27028
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 20,
+    "metric": "delivery_rate",
+    "mean": 1.0,
+    "std": 0.0,
+    "train_time_s_mean": 156.93647528200017,
+    "n_params": 27028
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 20,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 156.93647528200017,
+    "n_params": 27028
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 20,
+    "metric": "oracle_gap_mean",
+    "mean": 0.014869933424360821,
+    "std": 0.0018819251500024224,
+    "train_time_s_mean": 156.93647528200017,
+    "n_params": 27028
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 20,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": -0.005134915738044179,
+    "std": 0.0018006143726881434,
+    "train_time_s_mean": 156.93647528200017,
+    "n_params": 27028
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 50,
+    "metric": "mean_delay",
+    "mean": 14.587932183364769,
+    "std": 0.25977178714983423,
+    "train_time_s_mean": 181.41520101733326,
+    "n_params": 42418
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 50,
+    "metric": "delivery_rate",
+    "mean": 0.9946666666666667,
+    "std": 0.0020816659994661348,
+    "train_time_s_mean": 181.41520101733326,
+    "n_params": 42418
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 50,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 181.41520101733326,
+    "n_params": 42418
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 50,
+    "metric": "oracle_gap_mean",
+    "mean": 0.03402520627783214,
+    "std": 0.017776238885154144,
+    "train_time_s_mean": 181.41520101733326,
+    "n_params": 42418
+  },
+  {
+    "variant": "v1",
+    "n_nodes": 50,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": 0.011783037015084675,
+    "std": 0.01742554906801051,
+    "train_time_s_mean": 181.41520101733326,
+    "n_params": 42418
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 10,
+    "metric": "mean_delay",
+    "mean": 6.480060345632059,
+    "std": 0.012625595203636788,
+    "train_time_s_mean": 410.4144356956667,
+    "n_params": 20613
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 10,
+    "metric": "delivery_rate",
+    "mean": 1.0,
+    "std": 0.0,
+    "train_time_s_mean": 410.4144356956667,
+    "n_params": 20613
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 10,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 410.4144356956667,
+    "n_params": 20613
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 10,
+    "metric": "oracle_gap_mean",
+    "mean": 0.010496770727003647,
+    "std": 0.0011909453339368995,
+    "train_time_s_mean": 410.4144356956667,
+    "n_params": 20613
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 10,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": -0.014155365619636656,
+    "std": 0.0009533501968741972,
+    "train_time_s_mean": 410.4144356956667,
+    "n_params": 20613
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 20,
+    "metric": "mean_delay",
+    "mean": 9.21842883187052,
+    "std": 0.005494261052157195,
+    "train_time_s_mean": 416.9268129410002,
+    "n_params": 23173
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 20,
+    "metric": "delivery_rate",
+    "mean": 1.0,
+    "std": 0.0,
+    "train_time_s_mean": 416.9268129410002,
+    "n_params": 23173
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 20,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 416.9268129410002,
+    "n_params": 23173
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 20,
+    "metric": "oracle_gap_mean",
+    "mean": 0.01495696113241352,
+    "std": 0.0009424649578323823,
+    "train_time_s_mean": 416.9268129410002,
+    "n_params": 23173
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 20,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": -0.0050703676738217745,
+    "std": 0.0011067344521431771,
+    "train_time_s_mean": 416.9268129410002,
+    "n_params": 23173
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 50,
+    "metric": "mean_delay",
+    "mean": 15.182643719564444,
+    "std": 0.37210330673708925,
+    "train_time_s_mean": 451.2314150063333,
+    "n_params": 30853
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 50,
+    "metric": "delivery_rate",
+    "mean": 0.8793333333333333,
+    "std": 0.022479620400116505,
+    "train_time_s_mean": 451.2314150063333,
+    "n_params": 30853
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 50,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 451.2314150063333,
+    "n_params": 30853
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 50,
+    "metric": "oracle_gap_mean",
+    "mean": 0.13591102345230557,
+    "std": 0.048590225425084385,
+    "train_time_s_mean": 451.2314150063333,
+    "n_params": 30853
+  },
+  {
+    "variant": "v2",
+    "n_nodes": 50,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": 0.11399998681236856,
+    "std": 0.04830488113045695,
+    "train_time_s_mean": 451.2314150063333,
+    "n_params": 30853
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 10,
+    "metric": "mean_delay",
+    "mean": 6.475669101206788,
+    "std": 0.01089284517528451,
+    "train_time_s_mean": 592.3003441833336,
+    "n_params": 22309
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 10,
+    "metric": "delivery_rate",
+    "mean": 1.0,
+    "std": 0.0,
+    "train_time_s_mean": 592.3003441833336,
+    "n_params": 22309
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 10,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 592.3003441833336,
+    "n_params": 22309
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 10,
+    "metric": "oracle_gap_mean",
+    "mean": 0.010109367851840226,
+    "std": 0.0014367857412846648,
+    "train_time_s_mean": 592.3003441833336,
+    "n_params": 22309
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 10,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": -0.014514247868074086,
+    "std": 0.0012919483731524196,
+    "train_time_s_mean": 592.3003441833336,
+    "n_params": 22309
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 20,
+    "metric": "mean_delay",
+    "mean": 9.245289428914203,
+    "std": 0.01493505387490086,
+    "train_time_s_mean": 544.8913130469999,
+    "n_params": 22469
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 20,
+    "metric": "delivery_rate",
+    "mean": 1.0,
+    "std": 0.0,
+    "train_time_s_mean": 544.8913130469999,
+    "n_params": 22469
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 20,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 544.8913130469999,
+    "n_params": 22469
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 20,
+    "metric": "oracle_gap_mean",
+    "mean": 0.017257248996945196,
+    "std": 0.0008574356941929902,
+    "train_time_s_mean": 544.8913130469999,
+    "n_params": 22469
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 20,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": -0.0026641235076951017,
+    "std": 0.0008177611291321659,
+    "train_time_s_mean": 544.8913130469999,
+    "n_params": 22469
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 50,
+    "metric": "mean_delay",
+    "mean": 16.723640000323886,
+    "std": 0.4740977401325953,
+    "train_time_s_mean": 533.1042118026668,
+    "n_params": 22949
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 50,
+    "metric": "delivery_rate",
+    "mean": 0.8753333333333334,
+    "std": 0.05404010856145034,
+    "train_time_s_mean": 533.1042118026668,
+    "n_params": 22949
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 50,
+    "metric": "invalid_action_rate",
+    "mean": 0.0,
+    "std": 0.0,
+    "train_time_s_mean": 533.1042118026668,
+    "n_params": 22949
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 50,
+    "metric": "oracle_gap_mean",
+    "mean": 0.22953135354833445,
+    "std": 0.05593353256919355,
+    "train_time_s_mean": 533.1042118026668,
+    "n_params": 22949
+  },
+  {
+    "variant": "v3",
+    "n_nodes": 50,
+    "metric": "static_dijkstra_gap_mean",
+    "mean": 0.2059186888802715,
+    "std": 0.056918612838250504,
+    "train_time_s_mean": 533.1042118026668,
+    "n_params": 22949
+  }
+]
