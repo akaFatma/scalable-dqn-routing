@@ -127,3 +127,47 @@ finales et la courbe de validation d'une exécution. `results/summary.json`
 regroupe les statistiques agrégées. Les poids `.pt` peuvent être chargés pour
 reprendre ou examiner un modèle, mais ne sont pas nécessaires pour lire les
 comparaisons.
+
+## Décision hiérarchique à partir de V1
+
+La variante `zones` garde les observations et le masque des voisins de V1. Pour un réseau
+de N routeurs, le nœud d'identifiant i appartient à la zone ⌊3i/N⌋. Ce découpage
+déterministe suit l'ordre de l'anneau initial de Watts–Strogatz. Après le recâblage,
+deux nœuds de la même zone peuvent être éloignés. La partition est identique pour
+chaque graine de modèle d'une même taille.
+
+Le MLP partagé produit trois scores de zone et N scores de nœud. Le choix glouton
+prend la meilleure zone contenant un voisin direct, puis le meilleur voisin dans
+cette zone. Pendant l'exploration, un seul tirage epsilon déclenche le choix uniforme
+d'une zone accessible, puis d'un de ses voisins. Cela peut changer les probabilités
+d'exploration des voisins par rapport à V1.
+
+L'apprentissage utilise la moyenne de deux pertes Huber. Le score de la zone choisie
+vise le meilleur score cible de ses voisins valides dans l'état courant. Cette décision
+interne ne coûte aucun saut. Le score du voisin choisi vise la récompense du saut plus
+la meilleure valeur cible de zone accessible dans l'état suivant, actualisée par gamma.
+La cible d'un saut terminal est sa récompense.
+
+Dans la section **Routage hiérarchique à partir de V1** du notebook, activer
+`LANCER_ZONES` pour entraîner sur CPU les tailles 10, 20 et 50 avec les graines 1, 2
+et 3. Chaque exécution reprend le budget commun de 300 000 décisions, les validations
+de 200 épisodes et le test final de 1 000 épisodes. Les résultats terminés sont
+réutilisés et les checkpoints permettent la reprise. Les modèles et les JSON sont
+enregistrés dans `results/zones/`. La cellule de comparaison lit également les
+résultats V1 du groupe et produit `results/zones/comparaison_v1_zones.csv` et
+`results/figures/v1_zones.png` (moyenne et écart-type sur trois graines).
+
+### Mesures de la comparaison V1 et zones
+
+Moyenne ± écart-type sur trois graines. Les temps V1 proviennent des résultats de l’équipe et les temps Zones de cette machine.
+
+| N | Variante | Livraison (%) | Délai des livraisons | Écart oracle (%) | Paramètres | Temps moyen (min) |
+|---:|---|---:|---:|---:|---:|---:|
+| 10 | V1 | 100.00 ± 0.00 | 6.48 ± 0.00 | 1.03 ± 0.05 | 21898 | 2.60 |
+| 10 | Zones | 100.00 ± 0.00 | 6.48 ± 0.01 | 1.06 ± 0.09 | 22285 | 8.05 |
+| 20 | V1 | 100.00 ± 0.00 | 9.22 ± 0.02 | 1.49 ± 0.19 | 27028 | 2.62 |
+| 20 | Zones | 100.00 ± 0.00 | 9.23 ± 0.02 | 1.59 ± 0.17 | 27415 | 17.55 |
+| 50 | V1 | 99.47 ± 0.21 | 14.59 ± 0.26 | 3.40 ± 1.78 | 42418 | 3.02 |
+| 50 | Zones | 95.93 ± 2.99 | 14.72 ± 0.36 | 5.58 ± 1.30 | 42805 | 9.66 |
+
+À 50 nœuds, le taux moyen de livraison passe de 99,47 % avec V1 à 95,93 % avec les zones, avec davantage de variation entre les trois graines. Le délai moyen des paquets livrés passe de 14,59 à 14,72. Ce découpage fixe en trois zones ne montre donc pas de gain de passage à l’échelle dans ces essais. Les neuf entraînements Zones ont cumulé 1 h 45 min 47 s sur CPU.
