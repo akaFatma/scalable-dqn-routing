@@ -1,0 +1,274 @@
+{
+  "variant": "v4",
+  "n_nodes": 50,
+  "seed": 1,
+  "decisions": 300000,
+  "updates": 74985,
+  "n_params": 42547,
+  "train_time_s": 461.8691375159997,
+  "evaluation": {
+    "agent": {
+      "mean_delay": 14.431976898312799,
+      "delivery_rate": 0.999,
+      "invalid_action_rate": 0.0,
+      "episodes": 1000,
+      "oracle_gap_mean": 0.020888817332754293,
+      "static_dijkstra_gap_mean": -0.0013784655409728658
+    },
+    "static_dijkstra": {
+      "mean_delay": 14.43651263101358,
+      "delivery_rate": 1.0,
+      "invalid_action_rate": 0.0,
+      "episodes": 1000,
+      "oracle_gap_mean": 0.02410705186764766
+    },
+    "oracle_dijkstra": {
+      "mean_delay": 14.055448943126546,
+      "delivery_rate": 1.0,
+      "invalid_action_rate": 0.0,
+      "episodes": 1000
+    }
+  },
+  "learning_curve": [
+    {
+      "decisions": 30016,
+      "agent": {
+        "mean_delay": 6.995953210088333,
+        "delivery_rate": 0.1,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.2603320447840195,
+        "static_dijkstra_gap_mean": 0.2542574105230635
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 60000,
+      "agent": {
+        "mean_delay": 10.713197496669363,
+        "delivery_rate": 0.275,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.32627781883043144,
+        "static_dijkstra_gap_mean": 0.3199035678031543
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 90016,
+      "agent": {
+        "mean_delay": 14.368788882864472,
+        "delivery_rate": 0.695,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.14953628036190433,
+        "static_dijkstra_gap_mean": 0.13178697621013266
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 120000,
+      "agent": {
+        "mean_delay": 14.530980103956479,
+        "delivery_rate": 0.95,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.04026212663384558,
+        "static_dijkstra_gap_mean": 0.02172031512309793
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 150016,
+      "agent": {
+        "mean_delay": 14.54907284536058,
+        "delivery_rate": 0.925,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.05754748380871268,
+        "static_dijkstra_gap_mean": 0.03527590322653038
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 180000,
+      "agent": {
+        "mean_delay": 14.366311447046257,
+        "delivery_rate": 0.985,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.016204973052369908,
+        "static_dijkstra_gap_mean": -0.004605087078115164
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 210016,
+      "agent": {
+        "mean_delay": 14.29724560155727,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.01187329236824854,
+        "static_dijkstra_gap_mean": -0.008800047097399273
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 240000,
+      "agent": {
+        "mean_delay": 14.496083897766285,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.024362409845386755,
+        "static_dijkstra_gap_mean": 0.0038507341348800322
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 270016,
+      "agent": {
+        "mean_delay": 14.449095762120498,
+        "delivery_rate": 0.995,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.024046244890043433,
+        "static_dijkstra_gap_mean": 0.003902210180413259
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    },
+    {
+      "decisions": 300000,
+      "agent": {
+        "mean_delay": 14.617189980634455,
+        "delivery_rate": 0.995,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.026413707211551823,
+        "static_dijkstra_gap_mean": 0.006218700969579167
+      },
+      "static_dijkstra": {
+        "mean_delay": 14.472773719908476,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200,
+        "oracle_gap_mean": 0.023013609731957006
+      },
+      "oracle_dijkstra": {
+        "mean_delay": 14.07742546492374,
+        "delivery_rate": 1.0,
+        "invalid_action_rate": 0.0,
+        "episodes": 200
+      }
+    }
+  ]
+}

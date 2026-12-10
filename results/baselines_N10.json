@@ -1,0 +1,14 @@
+{
+  "n_nodes": 10,
+  "dijkstra": {
+    "latency_mean": 7.958909761868356,
+    "delivery_rate": 1.0,
+    "invalid_rate": 0.0
+  },
+  "random": {
+    "latency_mean": 44.43745001522049,
+    "delivery_rate": 0.85,
+    "invalid_rate": 0.0,
+    "gap_pct": 513.6825169625438
+  }
+}
