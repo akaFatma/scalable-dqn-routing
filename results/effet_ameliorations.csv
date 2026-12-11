@@ -10,7 +10,7 @@ V3 — Embeddings,20,V2 — Emplacements voisins,100.0 → 100.0,1.50 → 1.73,2
 V3 — Embeddings,50,V2 — Emplacements voisins,87.9 → 87.5,13.59 → 22.95,30 853 → 22 949,équivalent
 V4 — Dueling,10,V1 — Masquage,100.0 → 100.0,1.03 → 1.08,21 898 → 22 027,équivalent
 V4 — Dueling,20,V1 — Masquage,100.0 → 100.0,1.49 → 1.81,27 028 → 27 157,équivalent
-V4 — Dueling,50,V1 — Masquage,99.5 → 99.4,3.40 → 2.06,42 418 → 42 547,équivalent
+V4 — Dueling,50,V1 — Masquage,99.5 → 99.0,3.40 → 3.71,42 418 → 42 547,équivalent
 V5 — Zones (hiérarchique),10,V1 — Masquage,100.0 → 100.0,1.03 → 1.06,21 898 → 22 285,équivalent
 V5 — Zones (hiérarchique),20,V1 — Masquage,100.0 → 100.0,1.49 → 1.59,27 028 → 27 415,équivalent
 V5 — Zones (hiérarchique),50,V1 — Masquage,99.5 → 95.9,3.40 → 5.58,42 418 → 42 805,moins bon
