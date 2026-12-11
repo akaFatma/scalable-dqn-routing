@@ -68,3 +68,6 @@ core
 core.*
 *.tmp
 *.temp
+
+# Archive created by the notebook download cell
+resultats.zip

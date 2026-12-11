@@ -1,0 +1,19 @@
+Amélioration,N,Base,Livraison (%) base → variante,Écart oracle (%) base → variante,Paramètres base → variante,Verdict
+V1 — Masquage,10,V0 — DQN de base,100.0 → 100.0,1.48 → 1.03,21 898 → 21 898,équivalent
+V1 — Masquage,20,V0 — DQN de base,99.9 → 100.0,3.16 → 1.49,27 028 → 27 028,équivalent
+V1 — Masquage,50,V0 — DQN de base,25.6 → 99.5,30.11 → 3.40,42 418 → 42 418,meilleur
+V2 — Emplacements voisins,10,V1 — Masquage,100.0 → 100.0,1.03 → 1.05,21 898 → 20 613,équivalent
+V2 — Emplacements voisins,20,V1 — Masquage,100.0 → 100.0,1.49 → 1.50,27 028 → 23 173,équivalent
+V2 — Emplacements voisins,50,V1 — Masquage,99.5 → 87.9,3.40 → 13.59,42 418 → 30 853,moins bon
+V3 — Embeddings,10,V2 — Emplacements voisins,100.0 → 100.0,1.05 → 1.01,20 613 → 22 309,équivalent
+V3 — Embeddings,20,V2 — Emplacements voisins,100.0 → 100.0,1.50 → 1.73,23 173 → 22 469,moins bon
+V3 — Embeddings,50,V2 — Emplacements voisins,87.9 → 87.5,13.59 → 22.95,30 853 → 22 949,équivalent
+V4 — Dueling,10,V1 — Masquage,100.0 → 100.0,1.03 → 1.08,21 898 → 22 027,équivalent
+V4 — Dueling,20,V1 — Masquage,100.0 → 100.0,1.49 → 1.81,27 028 → 27 157,équivalent
+V4 — Dueling,50,V1 — Masquage,99.5 → 99.4,3.40 → 2.06,42 418 → 42 547,équivalent
+V5 — Zones (hiérarchique),10,V1 — Masquage,100.0 → 100.0,1.03 → 1.06,21 898 → 22 285,équivalent
+V5 — Zones (hiérarchique),20,V1 — Masquage,100.0 → 100.0,1.49 → 1.59,27 028 → 27 415,équivalent
+V5 — Zones (hiérarchique),50,V1 — Masquage,99.5 → 95.9,3.40 → 5.58,42 418 → 42 805,moins bon
+V6 — GNN,10,V1 — Masquage,100.0 → 100.0,1.03 → 0.95,21 898 → 42 241,équivalent
+V6 — GNN,20,V1 — Masquage,100.0 → 100.0,1.49 → 1.35,27 028 → 42 241,équivalent
+V6 — GNN,50,V1 — Masquage,99.5 → 100.0,3.40 → 1.26,42 418 → 42 241,à confirmer
