@@ -16,4 +16,4 @@ V5 — Zones (hiérarchique),20,V1 — Masquage,100.0 → 100.0,1.49 → 1.59,27
 V5 — Zones (hiérarchique),50,V1 — Masquage,99.5 → 95.9,3.40 → 5.58,42 418 → 42 805,moins bon
 V6 — GNN,10,V1 — Masquage,100.0 → 100.0,1.03 → 0.95,21 898 → 42 241,équivalent
 V6 — GNN,20,V1 — Masquage,100.0 → 100.0,1.49 → 1.35,27 028 → 42 241,équivalent
-V6 — GNN,50,V1 — Masquage,99.5 → 100.0,3.40 → 1.26,42 418 → 42 241,à confirmer
+V6 — GNN,50,V1 — Masquage,99.5 → 100.0,3.40 → 1.31,42 418 → 42 241,meilleur
