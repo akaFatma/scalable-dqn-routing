@@ -308,14 +308,16 @@
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries V6 GNN : l’information circule avant le choix}
-\imageplace{43}{100}{874}{figures/v6_principe.pdf}
-\texte{44}{430}{872}{24}{prune}{center}{{\bfseries Mêmes 42~241 paramètres à 10, 20 ou 50 nœuds.}}
-\texte{44}{464}{872}{18}{gris}{center}{V6 reçoit aussi le graphe et les latences de base, que V1 ne reçoit pas.}
+\texte{44}{84}{872}{20}{encre}{left}{Un GNN lit le réseau comme un graphe : chaque nœud échange des messages avec ses voisins.}
+\imageplace{55}{118}{850}{figures/v6_principe.pdf}
+\texte{44}{446}{872}{23}{prune}{center}{{\bfseries Tous les nœuds partagent les mêmes poids : le modèle ne grossit pas avec le réseau.}}
 \texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Méthode   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
 \texte{816}{503}{100}{15}{gris}{right}{11 / 16}
 \end{scope}\end{tikzpicture}
-\note{V6 garde le DQN et le choix parmi les voisins. Seul le réseau Q change. Un : on place le paquet et la destination sur le réseau. Deux : à chaque tour, chaque nœud reçoit un message de ses voisins. Après trois tours, le nœud 9 a reçu l’information partie de la destination 5. Le modèle fait huit tours. Trois : la même fonction note chaque voisin. Ces scores viennent du vrai modèle. Le score \ensuremath{-}0,89 correspond à un délai restant d’environ 8,9 ; le meilleur possible est 8,8. Pour être justes : V6 reçoit aussi le graphe et les latences de base, que V1 ne reçoit pas. Références : Gilmer et al., 2017 ; Almasan et al., 2022.}
+
 \end{frame}
+
+
 
 % ===== 12. À 50 nœuds, V6 est le plus précis, V1 coûte peu
 \begin{frame}[plain]
@@ -333,30 +335,13 @@
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries V6 reste stable quand le réseau grandit}
-\imageplace{43}{106}{874}{figures/ecart_taille.pdf}
-\texte{44}{438}{872}{24}{prune}{center}{{\bfseries À 50 nœuds, V6 bat Dijkstra statique avec ses trois graines.}}
+\imageplace{70}{90}{820}{figures/comparaison_notebook.png}
+\texte{44}{424}{872}{24}{prune}{center}{{\bfseries À 50 nœuds, V6 a le plus faible écart et la meilleure livraison.}}
+
 \texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Méthode   \textperiodcentered{}   Variantes   \textperiodcentered{}   {\bfseries Résultats}   \textperiodcentered{}   Limites}
 \texte{816}{503}{100}{15}{gris}{right}{13 / 16}
 \end{scope}\end{tikzpicture}
-\note{À 10 et 20 nœuds, V1 et V6 sont équivalents. À 50 nœuds, V1 monte à 3,4 \% et varie beaucoup d’une graine à l’autre. V6 reste à 1,3 \%. La ligne en pointillés est Dijkstra statique, qui ignore les charges. V6 fait mieux que lui avec chacune des trois graines, car il voit la charge des liens voisins et peut éviter un lien chargé. V1 fait mieux que lui avec une seule graine sur trois.}
-\end{frame}
-
-% ===== 14. V6 passe du grand au petit, pas l’inverse
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
-\texte{44}{36}{872}{34}{prune}{left}{\bfseries V6 passe du grand au petit, pas l’inverse}
-\imageplace{44}{108}{560}{figures/transfert.pdf}
-\texte{640}{118}{280}{23}{violet}{left}{{\bfseries Grand vers petit : oui}}
-\texte{640}{150}{284}{20}{encre}{left}{Entraîné à 50, V6 livre\\ tout à 10 et à 20.}
-\texte{640}{222}{280}{23}{violet}{left}{{\bfseries Petit vers grand : non}}
-\texte{640}{254}{284}{20}{encre}{left}{Entraîné à 10, il livre\\ 36~\% à 50.}
-\texte{640}{326}{280}{23}{violet}{left}{{\bfseries Même taille : oui}}
-\texte{640}{358}{284}{20}{encre}{left}{Au moins 98,3~\% sur trois\\ réseaux inédits de 50 nœuds.}
-\texte{44}{444}{872}{18}{gris}{left}{Paquets livrés, sans réentraînement. Moyenne de trois graines.}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Méthode   \textperiodcentered{}   Variantes   \textperiodcentered{}   {\bfseries Résultats}   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{14 / 16}
-\end{scope}\end{tikzpicture}
-\note{Ici on garde les poids et on change de réseau, sans réentraîner. Dernière ligne : entraîné à 50 nœuds, V6 livre tout à 10 et à 20. Première ligne : entraîné à 10, il ne livre que 36 \% des paquets à 50. Explication possible, non testée : à 10 nœuds les meilleurs trajets font au plus 4 sauts, alors qu’à 50 nœuds 40 \% sont plus longs. Sur trois autres réseaux de 50 nœuds, jamais vus, V6 livre entre 98,3 et 99,9 \% des paquets. Ils sont tous de type Watts--Strogatz.}
+\note{À gauche, l’écart à l’optimal, que le graphique appelle écart à l’oracle. À droite, la livraison. À 10 et 20 nœuds, les variantes sont presque au même niveau. La différence apparaît à 50 nœuds : V0, V2 et V3 se dégradent nettement, alors que V6, en violet, reste à 1,3 \% d’écart et livre presque tous les paquets. V1 est à 3,4 \%. Pour les questions : Dijkstra statique, qui ignore les charges, est à 2,4 \% ; V6 fait mieux que lui avec chacune des trois graines.}
 \end{frame}
 
 % ===== 15. Notre simulateur reste simple
