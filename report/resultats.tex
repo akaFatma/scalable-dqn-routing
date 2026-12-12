@@ -1,0 +1,137 @@
+\clearpage
+\section{Résultats sur les trois tailles}
+Un premier Dijkstra, dit \emph{statique}, calcule le chemin sur les latences de base $b_e$. Son trajet est ensuite facturé aux délais réels de l'épisode. Un second, l'\emph{oracle}, utilise tous les $d_e$ et donne le délai minimal. Il dispose d'informations inaccessibles à l'agent au moment du choix. Pour les épisodes $i$ livrés à la fois par l'agent et la référence $R$, l'écart publié est une moyenne de rapports appariés :
+\[
+ g_R=100\,\frac1{|I_R|}\sum_{i\in I_R}
+        \left(\frac{D_i^{\rm agent}}{D_i^R}-1\right).
+\]
+Un écart négatif face au statique signifie que les trajets livrés par l'agent sont plus rapides en moyenne relative. Un tel gain est possible grâce à l'information locale sur les charges. L'oracle est optimal sur les délais réalisés. Les deux références livrent tous les paquets du test sur les trois graphes.
+
+\begin{table}[H]\centering\small
+\caption{Test final. Moyenne $\pm$ écart-type entre trois graines, en pourcentage. « Écart » désigne $g_{\rm oracle}$ sur les livraisons.}\label{tab:toutes}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{$N=10$}&\multicolumn{2}{c}{$N=20$}&\multicolumn{2}{c}{$N=50$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+ & Livraison & Écart & Livraison & Écart & Livraison & Écart\\\midrule
+% Moyennes issues de results/comparaison_variantes.csv
+V0 & 100,00 $\pm$ 0,00 & 1,48 $\pm$ 0,43 & 99,87 $\pm$ 0,23 & 3,16 $\pm$ 1,58 & 25,57 $\pm$ 6,40 & 30,11 $\pm$ 11,93\\
+V1 & 100,00 $\pm$ 0,00 & 1,03 $\pm$ 0,05 & 100,00 $\pm$ 0,00 & 1,49 $\pm$ 0,19 & 99,47 $\pm$ 0,21 & 3,40 $\pm$ 1,78\\
+V2 & 100,00 $\pm$ 0,00 & 1,05 $\pm$ 0,12 & 100,00 $\pm$ 0,00 & 1,50 $\pm$ 0,09 & 87,93 $\pm$ 2,25 & 13,59 $\pm$ 4,86\\
+V3 & 100,00 $\pm$ 0,00 & 1,01 $\pm$ 0,14 & 100,00 $\pm$ 0,00 & 1,73 $\pm$ 0,09 & 87,53 $\pm$ 5,40 & 22,95 $\pm$ 5,59\\
+V4 & 100,00 $\pm$ 0,00 & 1,08 $\pm$ 0,05 & 100,00 $\pm$ 0,00 & 1,81 $\pm$ 0,39 & 99,03 $\pm$ 0,81 & 3,71 $\pm$ 2,85\\
+V5 & 100,00 $\pm$ 0,00 & 1,06 $\pm$ 0,09 & 100,00 $\pm$ 0,00 & 1,59 $\pm$ 0,17 & 95,93 $\pm$ 2,99 & 5,58 $\pm$ 1,30\\
+V6 & 100,00 $\pm$ 0,00 & 0,95 $\pm$ 0,10 & 100,00 $\pm$ 0,00 & 1,35 $\pm$ 0,21 & 99,97 $\pm$ 0,06 & 1,31 $\pm$ 0,25\\
+\bottomrule\end{tabular}
+\end{table}
+
+À 10 nœuds, les sept variantes livrent tous les paquets et leur écart moyen à l'oracle est compris entre 0,95 et 1,48\,\%. À 20 nœuds, V0 présente déjà un écart de 3,16\,\%, contre 1,49\,\% avec le masque. À 50 nœuds, la différence de livraison entre V1 et V0 atteint 73,90 points. Les deux modèles ont pourtant la même largeur de sortie et le même nombre de paramètres. Restreindre les actions pendant l'apprentissage est ici plus déterminant que réduire mécaniquement la largeur de la dernière couche.
+
+V2 et V3 éliminent également les choix impossibles, mais perdent environ douze points de livraison par rapport à V1 à 50 nœuds. Des sauts valides peuvent ramener au même routeur jusqu'à l'échéance. Le changement de signification d'un emplacement selon le routeur est une explication plausible, que ces seules mesures ne permettent pas d'isoler. L'écart de V3 à l'oracle atteint 22,95\,\% sur ses livraisons. La proximité de ses taux de livraison avec ceux de V2 masque donc une différence de qualité des trajets.
+
+\clearpage
+\section{Délai de bout en bout et coût d'apprentissage}
+\begin{table}[H]\centering\small
+\caption{Délai moyen des paquets livrés aux trois tailles, en unités du simulateur, puis indicateurs à 50 nœuds. Le temps d'entraînement inclut les validations.}\label{tab:cout}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{Délai des livraisons} & \multicolumn{4}{c}{À 50 nœuds}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-8}
+ & $N=10$ & $N=20$ & $N=50$ & Livraison (\%) & Écart statique (\%) & Poids & Min.\\\midrule
+V0 & 6,51 & 9,42 & 13,57 & 25,57 & 27,64 & 42\,418 & 2,92\\
+V1 & 6,48 & 9,22 & 14,59 & 99,47 & 1,18 & 42\,418 & 3,02\\
+V2 & 6,48 & 9,22 & 15,18 & 87,93 & 11,40 & 30\,853 & 7,52\\
+V3 & 6,48 & 9,25 & 16,72 & 87,53 & 20,59 & 22\,949 & 8,89\\
+V4 & 6,48 & 9,26 & 14,72 & 99,03 & 1,47 & 42\,547 & 7,05\\
+V5 & 6,48 & 9,23 & 14,72 & 95,93 & 3,27 & 42\,805 & 9,66\\
+V6 & 6,47 & 9,20 & 14,28 & 99,97 & -0,85 & 42\,241 & 557,76\\
+\midrule
+Dijkstra statique & 6,62 & 9,29 & 14,44 & 100,00 & 0,00 & --- & ---\\
+Dijkstra oracle & 6,39 & 9,04 & 14,06 & 100,00 & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+\point{Pourquoi le délai de V0 semble-t-il meilleur que celui de l'oracle ?}
+Le délai de 13,57 de V0 est calculé sur les quelque 26\,\% de paquets qu'il livre. Le délai de 14,06 de l'oracle inclut tous les paquets. Sur les \emph{mêmes} épisodes livrés par V0, ses trajets coûtent en moyenne 30,11\,\% de plus que l'oracle. Le taux d'actions invalides de V0 n'est que de 0,76\,\% des décisions au test à 50 nœuds. Ce taux compte des actions, alors que le taux d'échec compte des épisodes. Il ne permet pas d'attribuer chaque échec à une action invalide.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.99\linewidth]{../results/figures/cout_variantes.png}
+\caption{Nombre de paramètres (milliers) et durée d'entraînement (minutes, axe logarithmique) selon $N$. Figure enregistrée par le notebook. Les barres représentent la dispersion entre graines.}\label{fig:cout}
+\end{figure}
+
+V6 garde 42\,241 paramètres de 10 à 50 nœuds, tandis que sa durée passe de 94,55 à 557,76 minutes. La propagation sur tous les arcs et ses huit tours induisent du calcul à chaque décision et à chaque mise à jour. À 50 nœuds, V1 obtient un écart oracle de 3,40\,\% en 3,02 minutes d'entraînement en moyenne. V6 ramène cet écart à 1,31\,\%, pour environ 9\,h\,18 en moyenne. Ces valeurs proviennent de chronométrages sauvegardés sur les machines du projet. Elles ne constituent pas une mesure de vitesse à matériel contrôlé, ni une mesure du temps de décision en production.
+
+\clearpage
+\section{Validation et transfert du réseau de graphe}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{../results/figures/courbes_apprentissage.png}
+\caption{Validation pendant l'entraînement. Chaque colonne correspond à une taille. En haut, l'écart à l'oracle sur les livraisons (échelle logarithmique). En bas, le taux de livraison. L'abscisse compte les décisions par milliers. Figure issue des courbes sauvegardées.}\label{fig:val}
+\end{figure}
+
+À 50 nœuds, à mi-budget, les taux moyens de livraison en validation atteignent 16,00\,\% pour V0, 96,83\,\% pour V1 et 99,67\,\% pour V6. Au dernier point de validation, ils atteignent 24,33\,\%, 99,17\,\% et 100,00\,\%. Les résultats de test du tableau~\ref{tab:toutes} proviennent d'autres épisodes. La validation montre qu'un même nombre d'interactions peut produire des vitesses d'apprentissage très différentes. Le temps CPU nécessaire à ces interactions varie lui aussi.
+
+\point{Changer de taille avec les poids figés.}
+Chacun des neuf modèles V6 est successivement attaché aux deux autres graphes. Les marqueurs du nœud courant et de la destination, ainsi que la lecture par voisin, gardent leur sens à la nouvelle taille. Le tableau~\ref{tab:transfert} dissocie entraînement spécialisé et transfert direct.
+\begin{table}[H]\centering\small
+\caption{V6. Chaque case donne « livraison / écart oracle », en \%, moyenne sur trois graines. La diagonale réutilise le test du graphe d'entraînement.}\label{tab:transfert}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Taille d'entraînement & Test à 10 & Test à 20 & Test à 50\\\midrule
+10 & 100,00 / 0,95 & 79,77 / 15,23 & 36,17 / 19,47\\
+20 & 99,70 / 1,79 & 100,00 / 1,35 & 80,17 / 10,77\\
+50 & 100,00 / 2,28 & 100,00 / 2,18 & 99,97 / 1,31\\\bottomrule
+\end{tabular}
+\end{table}
+\point{Changer de topologie à taille constante.}
+Les modèles sont aussi testés sur trois graphes inédits de même famille (graines 43, 44 et 45). Après entraînement à 50 nœuds, la livraison moyenne vaut respectivement 99,93\,\%, 98,33\,\% et 98,33\,\%, avec des écarts oracle de 1,64\,\%, 2,43\,\% et 2,10\,\%. Le transfert vers un plus grand réseau est plus difficile dans les essais réalisés. Le passage de 10 à 50 combine toutefois un changement de taille et un changement de topologie.
+
+\clearpage
+\section{Limites, perspectives et conclusion}
+\point{Ce que représentait le trafic dans la conception initiale.}
+Les notes envisagent des paquets concurrents, une file FIFO finie par lien orienté et des rejets à saturation. Un processus de Poisson modulé par une chaîne de Markov à deux états (MMPP) devait alterner charge ordinaire et rafales. Les arrivées auraient été exogènes, mais les files, l'attente, les pertes et la congestion auraient dépendu des décisions collectives. Le groupe envisageait aussi de tester des traces de trafic réelles.
+
+\point{Ce qui a été conservé.}
+Pour concentrer le budget CPU sur la comparaison des sept architectures, le simulateur conserve un paquet, les latences hétérogènes et une charge locale qui varie d'un épisode au suivant. Il ne met en œuvre ni arrivées concurrentes ni files, saturation, pertes par débordement ou rafales. La seule cause de non-livraison est l'échéance de 64 décisions. Aucun entraînement apparié avec le simulateur à files ne chiffre le temps économisé. Un autre scénario des notes proposait des délais fixes, une coupure à $2N$ et un test exhaustif de toutes les paires. Le protocole mesuré utilise les charges par épisode, la fin à 64 et un échantillon de test fixé.
+
+\point{Portée de la comparaison.}
+Chaque taille de l'expérience principale correspond à un seul graphe. Trois graines décrivent la dispersion de l'apprentissage, pas la diversité de tous les réseaux. Le changement de taille s'accompagne d'un changement de topologie. La figure~\ref{fig:autres} montre la variabilité à taille constante. Les deux Dijkstra fournissent des points de comparaison interprétables, mais le test ne mesure ni débit, ni réaction à une rafale, ni délai de calcul par paquet. V6 reçoit une description explicite de la topologie et des latences statiques. Son avantage sur V1 ne peut donc être attribué au seul choix des couches.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.87\linewidth]{../results/figures/transfert_topologies_v6.png}
+\caption{V6 sur le graphe d'entraînement et trois topologies inédites de même taille. Les barres comparent l'écart oracle et la livraison. Les traits indiquent l'écart-type entre graines de modèle. Figure du notebook.}\label{fig:autres}
+\end{figure}
+
+\point{Expériences suivantes.}
+Un premier essai à coût maîtrisé serait d'entraîner sur plusieurs topologies par taille, puis de réserver des graphes entiers au test. À budget CPU identique, on pourrait comparer un V6 entraîné sur plusieurs tailles à ses versions spécialisées. Une ablation des latences statiques dans V6 aiderait à distinguer le gain d'information du gain d'architecture. Enfin, sur 10 nœuds, des files FIFO et deux régimes d'arrivées permettraient de comparer V1 et V6 en mesurant ensemble livraison, attente et pertes avant d'étendre l'expérience à 50 nœuds.
+
+\point{Conclusion.} L'hypothèse sur le masque est soutenue sur les graphes étudiés. À 50 nœuds, V1 apporte le plus grand gain de livraison par rapport à sa base et reste rapide à entraîner. La compression des sorties ou des identifiants ne suffit pas à préserver les trajets. V6 obtient le meilleur écart moyen à l'oracle et le meilleur taux moyen de livraison sur le graphe de 50 nœuds. Sa capacité à accepter un nouveau graphe sans modifier ses poids s'accompagne d'un coût CPU élevé et d'une forte sensibilité au sens du transfert.
+
+\clearpage
+\section{Organisation du travail et sources du projet}
+\point{Déroulement.} Nous nous sommes d'abord familiarisées avec le sujet en examinant le choix du prochain saut et les difficultés liées à l'augmentation du nombre de nœuds. Les lectures et les échanges sur les files d'attente, le coût d'un saut et les actions impossibles ont permis de fixer un environnement commun. Nous avons ensuite réparti les variantes, comparé leurs résultats sur les mêmes épisodes et réuni les expériences dans le notebook final. \textbf{Les cinq membres du groupe ont rédigé ensemble le rapport et préparé la présentation.}
+
+\begin{table}[H]\centering\small
+\caption{Répartition des contributions techniques au sein du groupe.}\label{tab:equipe}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Membre & Contribution\\\midrule
+Salhi Fatma & Modélisation du routage et DQN de base (V0), puis masquage des actions invalides (V1).\\
+Bousdjira Nadine & Sortie par emplacement de voisin (V2), puis représentations apprises des identifiants (V3).\\
+Hasnaoui Sarah & Développement de la variante Dueling DQN (V4).\\
+Chekman Meyssem & Développement et test du routage par zones (V5), comparaison à V1 pour étudier l'effet de la taille du réseau.\\
+Zitouni Rania & Réseau neuronal de graphe (V6).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\point{Repères de la semaine.} Après l'initialisation du dépôt le 3 décembre, les versions de travail du 6 au 8 décembre mettent en place l'environnement, le DQN et le notebook autonome. Les résultats par zones sont publiés le 9 décembre, puis ceux de Dueling le 10. Le 11 décembre, les variantes sont réunies dans un même notebook et les derniers résultats à 50 nœuds sont intégrés. Ces dates, tirées de l'historique Git, situent les dépôts de code et de résultats.
+
+Le document de Salhi Fatma a guidé la présentation de l'environnement, de V0 à V3 et du comparatif à 50 nœuds. Les taux et les écarts qu'il contient concordent avec les sorties enregistrées. Dans le code, l'expression « temps écoulé » correspond au nombre de décisions divisé par 64.
+
+\point{Retrouver les chiffres.} L'énoncé figure dans \chemin{resources/Sujets de projet_Siq.pdf} et les pistes de conception dans \chemin{resources/notes.docx}. Dans cette copie, le notebook \chemin{colab_training.ipynb} se trouve à la racine. Sa section 6 décrit les variantes, sa section 8 l'entraînement et sa section 10 les analyses. Les 63 fichiers de test et neuf fichiers de transfert se trouvent dans \chemin{results/}. Les agrégats proviennent de \chemin{comparaison_variantes.csv} et de \chemin{transfert_v6.csv}. La section 10 régénère les tableaux et figures depuis les JSON avec la liste d'entraînement vide. Le dossier annoncé \chemin{data/} et les poids des modèles sont absents de cette copie. Les résultats archivés suffisent aux analyses présentées.
+
+La numérotation finale retient V4 pour Dueling, V5 pour les zones et V6 pour le graphe. La cellule de migration du notebook documente des noms antérieurs, dont \chemin{v4} pour le GNN et \chemin{zones} pour le routage hiérarchique. \chemin{PROGRESS.md} conserve une synthèse intermédiaire de V0 à V3 et des zones. La nomenclature et les agrégats employés ici sont ceux du notebook consolidé.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Références}
+\begingroup\small
+\bibliographystyle{babunsrt}
+\bibliography{references}
+\endgroup

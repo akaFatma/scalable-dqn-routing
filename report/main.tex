@@ -1,0 +1,153 @@
+% Compiler depuis report/ : pdflatex -jobname=rapport main.tex ; bibtex rapport ; deux passes pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\providecommand{\IfDocumentMetadataT}[1]{\IfDocumentMetadataTF{#1}{}}
+\usepackage[english,french]{babel}
+\usepackage{mathpazo,graphicx,amsmath,amssymb,booktabs,array,tabularx,tikz}
+\usepackage[margin=2cm]{geometry}
+\usepackage{microtype,xcolor,float}
+\usepackage[fixlanguage]{babelbib}
+\usepackage{hyperref}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+\definecolor{prune}{HTML}{452760}
+\hypersetup{colorlinks=true,linkcolor=prune,citecolor=prune,urlcolor=prune,pdftitle={Routage de paquets par DQN — Passer de 10 à 50 nœuds},pdfauthor={Zitouni Rania, Salhi Fatma, Hasnaoui Sarah, Bousdjira Nadine, Chekman Meyssem}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\point}[1]{\textbf{\color{prune}#1}}
+\newcommand{\chemin}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\pct}{\,\%}
+\begin{document}
+\hypersetup{pageanchor=false}\input{header}\hypersetup{pageanchor=true}
+\section*{Résumé}
+Sur un réseau à 50 nœuds, un routeur dispose en moyenne de quatre voisins. Un DQN (réseau de neurones qui estime la valeur des actions) explorant les 50 identifiants tire donc une action réalisable dans seulement 8\,\% des cas en moyenne sur les routeurs. Nous étudions comment représenter ce choix pour livrer les paquets avec un faible délai, à budget d'apprentissage fixé.
+
+Sept variantes sont entraînées sur des graphes de 10, 20 et 50 nœuds. Chaque épisode transporte un paquet et conserve les charges de lien tirées au départ. À 50 nœuds, le DQN de base livre 25,57\,\% des paquets. Restreindre les choix aux voisins porte ce taux à 99,47\,\%, sans ajouter de paramètres. Un réseau neuronal de graphe atteint 99,97\,\% et réduit à 1,31\,\% le surcoût moyen des livraisons par rapport au plus court chemin de l'épisode. Sa durée moyenne d'entraînement atteint toutefois 558 minutes sur cette taille. En transfert direct de 10 à 50 nœuds, il ne livre que 36,17\,\% des paquets.
+
+\medskip
+\tableofcontents
+\clearpage
+
+\section{Question de recherche et travaux de départ}
+Un paquet possède une destination, mais le routeur qui le détient ne décide que du prochain saut. Un lien rapide peut rapprocher le paquet d'une région d'où il sera ensuite coûteux de sortir. La qualité d'un choix dépend donc du délai immédiat et de ce qui reste à parcourir. Nous cherchons à maintenir à la fois la livraison et un faible délai de bout en bout lorsque le réseau grandit.
+
+\point{Hypothèse testée.} Sur un graphe peu dense, à nombre de décisions d'entraînement constant, exclure les choix physiquement impossibles doit améliorer le routage quand $N$ augmente. Une seconde question porte sur la représentation. Des poids partagés entre voisins peuvent limiter la croissance du modèle. Il reste à vérifier si cette économie préserve la qualité des trajets et si les poids se transfèrent à un autre graphe.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.89\linewidth]{figures/topologies.png}
+\caption{Topologies du protocole, reconstruites avec le générateur du notebook (graine 42). La disposition circulaire sert à la lecture. Les arêtes ont toutes le même aspect, quelle que soit leur latence.}\label{fig:g}
+\end{figure}
+Le graphe de Watts--Strogatz part d'un anneau où chaque sommet a quatre voisins, puis recâble des arêtes avec une probabilité de 0,1 en imposant la connexité. Le degré moyen reste égal à quatre. Le nombre de couples source--destination possibles passe de 90 à 380 puis à 2\,450. Un modèle indexé par identifiant doit ainsi apprendre davantage de situations avec le même budget d'interactions.
+
+\point{Trois idées issues de la recherche initiale.}
+Les travaux de Mukhutdinov et al.\ et de You et al.\ abordent le choix du prochain saut par des agents distribués~\cite{mukh,you}. Nous retenons le problème local à destination connue. Dans notre expérience, un même réseau Q décide à tous les routeurs.
+
+Mai et al.\ exploitent l'attention sur graphe dans un système multi-agent~\cite{mai}. Almasan et al.\ étudient la généralisation à des topologies inédites avec un réseau neuronal de graphe~\cite{almasan}. Ces travaux motivent notre essai de transfert. V6 agrège des messages par somme et garde une observation locale des charges. Enfin, Abrol et al.\ étudient un routage adaptatif à des demandes de flux~\cite{abrol}. Leurs variations de trafic éclairent le simulateur envisagé par le groupe. Le protocole à un paquet mesure une question plus circonscrite.
+
+\clearpage
+\section{Du paquet à la transition d'apprentissage}
+\point{Réseau et épisode.}
+Le graphe $G=(V,E)$ est non orienté et fixe pour une taille donnée. Chaque arête $e$ reçoit une latence de base entière $b_e$ tirée uniformément de 1 à 5 (graine 100). À la remise à zéro, l'environnement Gymnasium tire une source uniforme, une destination uniforme parmi les autres nœuds et une charge $\ell_e\sim\mathcal U[0,1[$ par arête. Pendant tout le trajet, les deux sens partagent le même délai
+\begin{equation}
+  d_e=b_e(1+\ell_e).\label{eq:delay}
+\end{equation}
+La charge représente ici une variation exogène du coût. Emprunter un lien ne modifie aucune charge. Toutes les latences sont exprimées en unités du simulateur.
+
+\point{Observation.}
+À la décision $t$, le routeur courant est $u$ et la destination $g$. L'environnement renvoie
+\[
+ o_t=(\mathbf 1_u,\;\mathbf 1_g,\;\boldsymbol\ell_u,\;t/64)\in\mathbb R^{3N+1},\qquad
+ \ell_u[j]=\begin{cases}\ell_{\{u,j\}}&j\in\mathcal N(u),\\-1&\text{sinon.}\end{cases}
+\]
+Les deux premiers vecteurs ont une seule composante égale à 1. Le troisième distingue une charge nulle d'un lien absent. Le dernier compte toutes les décisions prises depuis le départ. Il renseigne l'agent sur l'horizon restant, conformément à la distinction de Pardo et al.\ entre horizon de la tâche et interruption d'entraînement~\cite{pardo}. L'état complet du simulateur inclut les charges de toutes les arêtes. L'observation immédiate est partielle, car les charges distantes restent cachées.
+
+\begin{table}[H]\centering
+\caption{Effet d'une action dans l'environnement commun.}\label{tab:pas}
+\begin{tabularx}{\textwidth}{@{}lXXl@{}}\toprule
+Choix & Position suivante & Délai comptabilisé & Récompense\\\midrule
+Voisin $a$ & Le paquet arrive en $a$ & $d_{\{u,a\}}$ & $-d_{\{u,a\}}/10$\\
+Nœud non voisin & Le paquet reste en $u$ & 0 & $-2$\\\bottomrule
+\end{tabularx}
+\end{table}
+Dans les deux cas, $t$ augmente d'une unité. La livraison ou la 64\ieme{} décision termine l'épisode. Le dernier saut garde sa récompense normale. Il n'y a ni prime à l'arrivée ni pénalité supplémentaire à l'échéance. En l'absence d'action invalide, la somme \emph{non actualisée} des récompenses est le délai parcouru multiplié par $-1/10$. L'apprentissage utilise néanmoins un facteur d'actualisation et le délai des échecs est absent de la moyenne des livraisons.
+
+\point{Exemple illustratif.} Pour $b_e=3$ et $\ell_e=0{,}5$, un saut ajoute 4,5 unités au délai et rapporte $-0{,}45$. Une tentative vers un non-voisin consomme également une décision, même si le paquet reste immobile. Une revisite ou un retour au routeur précédent reste une action valide.
+
+\clearpage
+\section{Apprentissage et protocole d'évaluation}
+L'environnement conserve le graphe et déplace le paquet. L'agent reçoit l'observation, estime la valeur des actions et choisit un identifiant à transmettre à l'environnement. Les variantes qui utilisent des emplacements convertissent le choix interne en identifiant avant le saut.
+
+\point{Boucle DQN.} Le DQN (\textit{Deep Q-Network}) remplace une table de valeurs par un réseau neuronal. Le réseau en ligne $Q_\theta$ estime le retour actualisé d'un premier saut suivi de la politique apprise. Pendant la collecte, la politique $\varepsilon$-gloutonne explore avec probabilité $\varepsilon$ et choisit sinon le meilleur score admissible. Chaque transition $(o,a,r,o',f)$ et le masque suivant sont conservés. Un lot uniforme de transitions passées sert à ajuster $Q_\theta(o,a)$ à la cible d'un réseau temporairement figé $Q_{\bar\theta}$~\cite{mnih} :
+\[
+ y=\begin{cases}
+ r, & f=1\quad\text{(livraison ou échéance)},\\
+ r+\gamma\max_{a'\in\mathcal A(o')}Q_{\bar\theta}(o',a'), & f=0 .
+ \end{cases}
+\]
+Dans V0, le maximum porte sur les $N$ identifiants. Dans V1, il porte sur les voisins. V5 emploie deux cibles imbriquées, décrites en section~\ref{sec:branches}. Le rejeu mélange des transitions issues de trajectoires différentes. Le réseau cible stabilise la référence utilisée dans la perte de Huber.
+
+\begin{table}[H]\centering
+\caption{Configuration commune du notebook.}\label{tab:cfg}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Élément & Valeur et unité\\\midrule
+Collecte & 300\,000 décisions par exécution, 32 environnements en lot, 2 fils CPU\\
+Exploration & $\varepsilon$ de 1 à 0,05, décroissance linéaire pendant les 90\,000 premières décisions, puis palier\\
+Rejeu et optimisation & Capacité 100\,000, lots de 64, une mise à jour toutes les 4 décisions dès que le lot est disponible\\
+Réseau cible & Copie du réseau en ligne toutes les 1\,000 mises à jour\\
+Gradient & RMSProp, pas $0{,}00025$, norme du gradient plafonnée à 10, $\gamma=0{,}99$\\
+Réseaux denses & Deux couches cachées de 128 unités avec activation ReLU\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\point{Trois usages des épisodes.} Les graines de modèle sont 1, 2 et 3. Les épisodes de collecte commencent à la graine 10\,000. À chaque dixième du budget environ, 200 épisodes fixes (graines 2\,000 à 2\,199) mesurent la progression. Après la dernière mise à jour, le modèle final joue 1\,000 épisodes distincts (graines 1\,000 à 1\,999), avec $\varepsilon=0$. Les deux références utilisent exactement ces mêmes départs et charges. Le chronométrage inclut la validation périodique et s'arrête avant le test final. Les 63 fichiers finaux consignent chacun 74\,985 mises à jour.
+
+\clearpage
+\section{De V0 à V3 : représenter les actions et les nœuds}
+La numérotation décrit plusieurs branches expérimentales. Il faut rattacher chaque changement à la variante dont il reprend l'observation et le choix d'action. Le tableau~\ref{tab:filiation} utilise la nomenclature finale du notebook.
+
+\begin{table}[H]\centering
+\caption{Filiation et espace de sortie du réseau Q. $\Delta$ désigne le degré maximal.}\label{tab:filiation}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}\toprule
+Variante & Base & Sortie & Changement étudié\\\midrule
+V0 & --- & $N$ & Un identifiant par action, sans masque\\
+V1 & V0 & $N$ & Choix et cible limités aux voisins\\
+V2 & V1 & $\Delta$ & Un emplacement par voisin, rangé par identifiant\\
+V3 & V2 & $\Delta$ & Une table de vecteurs appris remplace les indicatrices\\
+V4 & V1 & $1+N$ & Têtes valeur et avantage, combinées en $N$ scores\\
+V5 & V1 & $3+N$ & Une zone accessible, puis un voisin dans cette zone\\
+V6 & V1 & Un score par voisin & Même fonction de lecture sur chaque voisin d'un graphe\\\bottomrule
+\end{tabularx}\end{table}
+
+\point{V0 --- Apprendre aussi les impossibilités.}
+Le perceptron multicouche (MLP) reçoit $3N+1$ valeurs et produit $N$ scores. Il peut essayer n'importe quel identifiant, y compris le nœud courant. Lors de l'exploration uniforme, un routeur de degré $k_u$ choisit un voisin avec probabilité $k_u/N$. La moyenne uniforme sur les routeurs passe de 40\,\% à 20\,\% puis à 8\,\%. Ces proportions théoriques décrivent l'exploration aléatoire, et non la fréquence des actions invalides de la politique entraînée.
+
+\point{V1 --- Masquer à trois endroits.}
+V1 conserve l’entrée de V0 et le même nombre de paramètres. Il tire l'action exploratoire parmi les voisins, remplace les scores impossibles par $-10^9$ avant le choix glouton et applique la même restriction au maximum de la cible. Mettre les scores invalides à zéro pourrait les faire gagner face à des retours négatifs. Les travaux de Huang et Ontañón étudient ce principe pour les gradients de politique~\cite{huang}. Son effet sur notre DQN est mesuré directement par la comparaison V0--V1.
+
+\point{V2 --- Indexer les voisins.}
+Les $k_u$ voisins sont triés par identifiant. Un score d'indice $i$ signifie « envoyer au $i$\ieme{} voisin de $u$ ». Les cases inutilisées sont masquées et leur charge vaut $-1$. L'entrée dense passe à $2N+\Delta+1$. Une tête plus étroite coûte moins de paramètres à 50 nœuds, mais un même rang peut désigner des voisins aux rôles différents selon le routeur.
+
+\point{V3 --- Apprendre les identifiants.}
+Le nœud courant et la destination interrogent une même table $N\times16$. Le MLP lit deux vecteurs de 16 composantes, les charges rangées et le compteur. L'entrée du MLP devient $32+\Delta+1$. La table continue de dépendre de $N$ et n'échange aucun message le long des arêtes. À 50 nœuds, V3 emploie 22\,949 paramètres, contre 30\,853 pour V2.
+
+\clearpage
+\section{Trois branches issues de V1}\label{sec:branches}
+\point{V4 --- Séparer valeur et avantage.} Un tronc commun alimente une tête scalaire $V(o)$ et une tête donnant $A(o,a)$ pour chaque identifiant. La valeur commune peut servir à plusieurs sorties lorsque le choix du voisin change peu le retour~\cite{wang}. La classe disponible calcule
+\[
+ Q(o,a)=V(o)+A(o,a)-\frac1N\sum_{j=1}^N A(o,j)
+\]
+puis applique le masque de V1. À 50 nœuds, V4 livre 99,03\,\% des paquets contre 99,47\,\% pour V1. La dispersion entre les trois graines ne justifie pas de conclure à un gain.
+
+\point{V5 --- Décider en deux temps.}
+Le nœud d'identifiant $i$ appartient à la zone $\lfloor 3i/N\rfloor$. Ce découpage suit l'ordre de l'anneau initial. Un recâblage peut cependant éloigner deux membres d'une même zone. Le réseau émet trois scores de zone et $N$ scores de nœud. Le premier maximum choisit une zone contenant au moins un voisin. Le second retient un voisin de cette zone. Les deux décisions internes forment un seul saut. Lors de l'exploration, l'agent tire uniformément une zone accessible, puis un de ses voisins. Deux voisins situés dans des zones de tailles accessibles différentes peuvent donc avoir des probabilités de tirage différentes.
+
+La cible de zone est le meilleur score cible d'un voisin admissible de cette zone dans l'état courant. La cible du voisin prend la récompense du saut, puis, si l'épisode continue, la meilleure valeur de zone accessible dans l'état suivant, actualisée par $\gamma$. Les deux pertes de Huber ont le même poids. À 50 nœuds, cette hiérarchie fixe livre 95,93\,\% des paquets, contre 99,47\,\% avec V1.
+
+\point{V6 --- Faire circuler l'information sur le graphe.}
+Chaque sommet porte deux indicateurs, « courant » et « destination ». Chaque arête est représentée par deux arcs. Le modèle connaît la topologie et reçoit explicitement la latence de base de chaque arc divisée par 5. Les arcs incidents au routeur courant reçoivent aussi leur charge et un indicateur de visibilité. Les autres ont charge d'entrée nulle et visibilité nulle. V1 et V6 ont donc la même visibilité des charges instantanées, mais V6 dispose explicitement de la structure et des latences statiques de tout le graphe.
+
+À chacun des huit tours, un perceptron multicouche transforme la représentation d'un sommet émetteur et les attributs de son arc en un message. Chaque sommet somme ses messages entrants et actualise son vecteur de 64 composantes avec une cellule récurrente à portes (GRU). Une même tête évalue ensuite chaque voisin à partir des deux vecteurs de sommets, des attributs de l'arc et de $t/64$. Ce partage de poids, issu du principe de passage de messages~\cite{gilmer}, maintient 42\,241 paramètres quelle que soit la taille. Le nombre de messages à calculer croît avec le nombre d'arcs. Une taille de modèle constante ne garantit donc ni une durée constante ni un transfert réussi.
+\input{resultats}
+\end{document}

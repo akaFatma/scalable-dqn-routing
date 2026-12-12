@@ -1,0 +1,64 @@
+﻿ROUTAGE DE PAQUETS PAR DQN — CONDUITE DE L’ORAL
+Durée parlée prévue : 14 min 20 s. Marge de transition : 40 s. Total : 15 min.
+
+Répartition par section
+01–02  Ouverture et question étudiée — 01 min 10 s
+03–05  Modélisation, apprentissage et protocole — 03 min 15 s
+06–12  Les sept variantes — 05 min 05 s
+13–15  Résultats et transfert — 03 min 15 s
+16–17  Limites, perspectives et conclusion — 01 min 35 s
+
+Repères de répétition
+
+00:00–00:20   01. Routage de paquets par DQN   (20 s)
+Présenter le travail collectif des cinq membres, qui ont préparé ensemble le rapport et cette soutenance. Introduire le sujet 1, dans sa version réseau. À chaque saut, un même agent doit choisir le prochain routeur. Notre question porte sur la représentation de ce choix lorsque le réseau grandit.
+
+00:20–01:10   02. Quatre voisins, même quand le réseau grandit   (50 s)
+Les trois dessins reprennent les graphes du protocole. Chaque arête peut être parcourue dans les deux sens. En passant de 10 à 50 nœuds, le nombre de couples ordonnés monte de 90 à 2 450. Le routeur conserve pourtant quatre voisins en moyenne. Que gagne-t-on à intégrer cette contrainte dans le réseau Q ?
+
+01:10–02:15   03. Ce que sait le routeur au moment du choix   (65 s)
+Un épisode concerne un paquet. Source et destination sont distinctes. Le coût de base, entre 1 et 5, est commun aux deux sens. Une charge uniforme est tirée une fois par arête. Le temps apparent dans le vecteur est un compteur de décisions. Exemple pédagogique : une latence de 3 et une charge de 0,5 donnent un délai de 4,5 et une récompense de −0,45.
+
+02:15–03:30   04. Comment le DQN apprend la valeur d’un saut   (75 s)
+Le réseau Q estime le retour cumulé et actualisé. Le réseau en ligne choisit un saut puis apprend sur des transitions tirées au hasard dans la mémoire. Le réseau cible est une copie figée entre deux synchronisations. À l’échéance ou à la livraison, la cible est la seule récompense du dernier pas. Mnih et ses collègues motivent le rejeu et le réseau cible.
+
+03:30–04:25   05. Comment comparer les variantes sur les mêmes trajets   (55 s)
+Chaque combinaison de taille et de variante est entraînée avec trois graines de modèle. La validation intervient environ tous les dix pour cent du budget. Les 1 000 graines de test fixent pour tous la source, la destination et les charges. Le Dijkstra statique choisit le trajet sur les latences de base. L’oracle connaît les délais de tous les liens de l’épisode.
+
+04:25–05:00   06. V0 · Une valeur Q par nœud   (35 s)
+Le modèle de référence apprend aussi les impossibilités physiques. Dans un réseau de degré moyen quatre, en explorant uniformément à partir d’un routeur tiré au hasard, une action sur douze environ est valide à 50 nœuds. Le chiffre de 8 % concerne l’exploration uniforme, pas le taux observé au test.
+
+05:00–05:45   07. V1 · Écarter les actions impossibles   (45 s)
+La seule modification par rapport à V0 concerne les actions autorisées. Pour des retours négatifs, mettre les valeurs invalides à zéro risquerait de les rendre préférables. L’implémentation remplace ces scores par une grande valeur négative. Cet effet empirique du masque sur DQN complète une piste de la littérature discutée par Huang et Ontañón.
+
+05:45–06:25   08. V2 · Une sortie par emplacement de voisin   (40 s)
+Le maximum de degré vaut cinq sur les trois graphes. L’exemple illustre un routeur ayant trois voisins. La tête est plus petite et les cases vides restent masquées. Le même rang désigne cependant des nœuds différents à deux endroits du graphe. C’est une explication possible, non isolée expérimentalement, de la perte de qualité.
+
+06:25–07:00   09. V3 · Apprendre une représentation des identifiants   (35 s)
+V3 conserve les sorties de V2 et remplace les deux vecteurs indicateurs par une table de vecteurs appris. Un même nœud utilise la même ligne, qu’il soit courant ou destination. Ce sont des embeddings d’identifiants. La table reste attachée aux nœuds du graphe et aucune information ne circule entre voisins comme dans V6.
+
+07:00–07:40   10. V4 · Séparer la valeur du routeur et celle du choix   (40 s)
+V4 repart directement de V1. Une tête estime la valeur de la situation et une autre différencie les actions. Dans le notebook, les avantages sont centrés sur tous les nœuds avant d’appliquer le masque des voisins. Référence : Wang et al., ICML 2016.
+
+07:40–08:25   11. V5 · Choisir une zone, puis un voisin   (45 s)
+V5 repart de V1. Trois groupes d’identifiants correspondent à trois segments de l’anneau initial. Seules les zones qui contiennent un voisin sont accessibles. Un recâblage peut éloigner des nœuds d’une même zone. Le choix d’une zone ne consomme aucune décision de l’environnement. L’apprentissage associe une cible à chaque niveau.
+
+08:25–09:30   12. V6 · Partager le calcul entre tous les voisins   (65 s)
+V6 reprend le choix d’un voisin valide de V1. Un réseau de graphe de type MPNN additionne les messages des arcs entrants et actualise chaque sommet avec une GRU. Les marqueurs courant et destination remplacent les identifiants. Les charges distantes sont cachées, tandis que toutes les latences de base sont explicitement fournies au GNN. Cette différence limite l’interprétation d’une comparaison purement architecturale.
+
+09:30–10:35   13. Livraison à budget d’apprentissage identique   (65 s)
+Le graphique isole trois politiques pour rendre visible le passage de 20 à 50 nœuds. Les courbes V1 et V6 se superposent presque à 100 %. L’écart entre V0 et V1 atteint 73,90 points à 50 nœuds. Chaque point est la moyenne de trois graines et chaque modèle est entraîné à la taille affichée.
+
+10:35–11:40   14. À 50 nœuds, quel délai pour les paquets livrés ?   (65 s)
+Lire d’abord le taux de livraison de V0, puis son écart à l’oracle. Le délai moyen de V0, 13,57, paraît inférieur au délai de l’oracle sur tous les épisodes, 14,06. Les sous-populations diffèrent. Sur ses propres livraisons, V0 coûte 30,11 % de plus. Le masque est le gain majeur. V6 améliore encore l’écart avec un coût d’entraînement élevé. Les durées historiques dépendent des machines.
+
+11:40–12:45   15. V6 peut-il router sur un graphe inédit ?   (65 s)
+Lignes : taille d’entraînement. Colonnes : taille de test. Les valeurs sont des moyennes sur trois graines. La diagonale reprend les résultats spécialisés. Lire d’abord 10 vers 50, puis 50 vers 10. Le premier transfert livre 36,17 % des paquets. Le second en livre 100 %. À taille 50 constante, changer la graine de topologie maintient une livraison entre 98,33 et 99,93 % sur trois graphes. Les résultats portent sur la famille Watts–Strogatz.
+
+12:45–13:45   16. Ce que l’expérience mesure sur le trafic   (60 s)
+Nous avions envisagé une file FIFO finie par sens, plusieurs paquets et des rafales créées par un processus de Poisson modulé par une chaîne de Markov. Les décisions auraient influencé l’attente et les pertes par débordement. Nous avons réduit le coût des essais en travaillant à un paquet. Aucun essai comparatif du simulateur complet ne chiffre l’économie de temps. On peut commencer à 10 nœuds avec des files, puis augmenter la taille.
+
+13:45–14:20   17. Que retenir pour un réseau de 50 nœuds ?   (35 s)
+Conclure sur le compromis. Le masque est une première adaptation simple et efficace. Les scores partagés du GNN donnent les meilleurs trajets sur le graphe appris, pour un entraînement beaucoup plus long. La qualité et le coût de transfert doivent être testés séparément sur chaque nouvelle famille de réseaux.
+
+14:20–15:00   Marge pour les transitions entre intervenantes et la fin de l’exposé.
