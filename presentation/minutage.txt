@@ -1,53 +1,79 @@
 ﻿ROUTAGE DE PAQUETS PAR DQN — CONDUITE DE L’ORAL
-15 diapositives à présenter en 13 min 40 s, puis 1 min 20 s de marge. L’annexe est réservée aux questions.
-Les repères ci-dessous suivent l’ordre des pages du PDF.
+Durée prévue : 12:40 sur 15 minutes. Annexe réservée aux questions.
 
-00:00–00:20   01. Routage de paquets par DQN   (20 s)
+00:00–00:18   01. Routage de paquets par DQN   (18 s)
 Bonjour. Nous avons travaillé tous les cinq sur le sujet 1, dans sa version réseau. Un paquet traverse un réseau, et un agent choisit le prochain routeur à chaque saut. Comment garder cet agent efficace quand le réseau passe de 10 à 50 nœuds ?
 
-00:20–01:15   02. Le réseau grandit, pas les choix utiles   (55 s)
-Un DQN classique a une sortie par nœud : 10, 20, puis 50. Pourtant un routeur garde quatre voisins en moyenne. À 50 nœuds, seuls 8 % des choix sont donc réalisables. Le réseau de neurones doit apprendre ce qui est impossible avant d’apprendre à bien router. Les trois dessins sont les vrais graphes du projet, de type Watts–Strogatz.
+00:18–00:33   02. Plan de la présentation   (15 s)
+Nous partons du choix d’un voisin, puis nous comparons sept variantes sur les mêmes trajets.
 
-01:15–02:20   03. Un paquet avance saut par saut   (65 s)
+00:33–00:35   03. Problème   (2 s)
+
+
+00:35–01:18   04. Le réseau grandit, pas les choix utiles   (43 s)
+Un DQN classique a une sortie par nœud : 10, 20, puis 50. Pourtant un routeur garde quatre voisins en moyenne. À 50 nœuds, seuls 8 % des choix sont donc réalisables. Le réseau de neurones doit apprendre ce qui est impossible avant d’apprendre à bien router. Les trois dessins sont les vrais graphes du projet, de type Watts--Strogatz.
+
+01:18–02:11   05. Un paquet avance saut par saut   (53 s)
 Voici l’exemple que nous suivrons pendant l’exposé. Le paquet est au nœud 9 et va au nœud 5. Les nombres violets sont les délais des trois liens possibles. Le délai vaut la latence de base fois un plus la charge. La charge est tirée au hasard au départ, puis reste fixe. L’agent ne voit que les charges des liens voisins. L’état contient aussi un compteur de décisions. Si l’agent choisit un nœud non voisin, le paquet reste sur place et la récompense est de moins 2.
 
-02:20–03:25   04. Le DQN apprend par essais et erreurs   (65 s)
+02:11–02:13   06. Méthode   (2 s)
+
+
+02:13–03:07   07. Le DQN apprend par essais et erreurs   (54 s)
 Le réseau Q donne un score à chaque choix. Au début l’agent explore au hasard, puis il suit de plus en plus ses scores : epsilon passe de 1 à 0,05 sur les 90 000 premières décisions. Chaque saut va dans une mémoire de 100 000 transitions. Toutes les 4 décisions, on tire 64 exemples et on corrige le réseau. La cible utilise une copie figée du réseau, mise à jour tous les 1 000 ajustements. Au dernier saut, la cible est seulement la récompense. Référence : Mnih et al., 2015.
 
-03:25–04:20   05. Même entraînement, même test pour tous   (55 s)
+03:07–03:51   08. Même entraînement, même test pour tous   (44 s)
 Toutes les variantes ont le même budget et les mêmes 1 000 trajets de test. Chacune est entraînée trois fois par taille, avec trois graines. Nous lisons toujours deux mesures ensemble. La livraison est la part des paquets arrivés. L’écart à l’oracle est le délai en trop face au meilleur trajet possible, calculé sur les paquets livrés. L’oracle est un Dijkstra qui connaît tous les délais. Dijkstra statique ne connaît que les latences de base.
 
-04:20–05:05   06. Sept variantes, une idée à la fois   (45 s)
+03:51–03:53   09. Variantes   (2 s)
+
+
+03:53–04:25   10. Sept variantes, une idée à la fois   (32 s)
 Pour savoir ce qui améliore vraiment le résultat, nous changeons une seule idée à la fois. V1 ajoute le masque à V0. Ensuite, quatre pistes partent de V1 : une case par voisin, le Dueling, les zones et le réseau de graphe. Seule V3 prolonge V2.
 
-05:05–06:10   07. V1 : cacher les choix impossibles   (65 s)
+04:25–05:15   11. V1 : cacher les choix impossibles   (50 s)
 Prenons le routeur 7 du réseau à 50 nœuds. Dans V0, les 50 choix sont ouverts. Dans V1, il ne reste que ses quatre voisins : on remplace le score des autres par une très grande valeur négative. Le masque agit à trois endroits : l’exploration, le choix du meilleur score, et le calcul de la cible. Le nombre de paramètres ne change pas. C’est le gain le plus important du projet. Référence : Huang et Ontañón.
 
-06:10–07:15   08. V2 et V3 : un réseau plus petit livre moins   (65 s)
+05:15–06:06   12. V2 et V3 : un réseau plus petit livre moins   (51 s)
 V2 remplace les 50 sorties par 5 cases, car un routeur a au plus cinq voisins. Mais la case 1 désigne un nœud différent selon le routeur. C’est une explication possible de la baisse, que nous n’avons pas testée seule. V3 garde ces cases et décrit chaque nœud par 16 valeurs apprises. À 50 nœuds, les deux livrent moins que V1. L’écart à l’oracle est de 13,6 % pour V2 et de 23 % pour V3.
 
-07:15–08:00   09. V4 Dueling : séparer la situation et le choix   (45 s)
+06:06–06:42   13. V4 Dueling : séparer la situation et le choix   (36 s)
 Le Dueling sépare deux questions. V : suis-je dans une bonne situation ? A : ce choix est-il meilleur que les autres ? On les recombine pour obtenir le score. V4 garde le masque de V1. À 50 nœuds, V4 est équivalent à V1 : la différence est plus petite que la variation entre graines. Référence : Wang et al., 2016.
 
-08:00–08:50   10. V5 Zones : une zone, puis un voisin   (50 s)
+06:42–07:20   14. V5 Zones : une zone, puis un voisin   (38 s)
 V5 découpe les nœuds en trois zones fixes, selon leur numéro. L’agent choisit une zone qui contient un voisin, puis un voisin dans cette zone. Ici, la zone B n’a aucun voisin du nœud 9 : elle est exclue. Les deux décisions comptent pour un seul saut. À 50 nœuds, V5 livre moins que V1. Explication possible : les raccourcis du graphe relient des zones éloignées.
 
-08:50–10:10   11. V6 GNN : l’information circule avant le choix   (80 s)
+07:20–08:15   15. V6 GNN : l’information circule avant le choix   (55 s)
 Sur le graphe, chaque nœud échange des messages avec ses voisins. Les mêmes poids servent à tous les nœuds, ce qui permet de conserver la taille du modèle quand le réseau grandit.
 
-10:10–11:15   12. À 50 nœuds, V6 est le plus précis, V1 coûte peu   (65 s)
+08:15–08:17   16. Résultats   (2 s)
+
+
+08:17–09:10   17. À 50 nœuds, V6 est le plus précis, V1 coûte peu   (53 s)
 À gauche, la livraison. V0 ne livre qu’un paquet sur quatre. V1, V4 et V6 livrent au moins 99 %. Au milieu, l’écart à l’oracle : V6 est à 1,3 %, V1 à 3,4 %. À droite, le prix : parmi ceux qui livrent bien, V1 s’entraîne en 3 minutes, V6 en plus de 9 heures. Les durées viennent de plusieurs machines, ce sont des ordres de grandeur. À 10 et 20 nœuds, toutes les variantes livrent presque tout.
 
-11:15–12:10   13. V6 reste stable quand le réseau grandit   (55 s)
+09:10–09:56   18. V6 reste stable quand le réseau grandit   (46 s)
 À gauche, l’écart à l’optimal, que le graphique appelle écart à l’oracle. À droite, la livraison. À 10 et 20 nœuds, les variantes sont presque au même niveau. La différence apparaît à 50 nœuds : V0, V2 et V3 se dégradent nettement, alors que V6, en violet, reste à 1,3 % d’écart et livre presque tous les paquets. V1 est à 3,4 %. Pour les questions : Dijkstra statique, qui ignore les charges, est à 2,4 % ; V6 fait mieux que lui avec chacune des trois graines.
 
-12:10–13:00   14. Notre simulateur reste simple   (50 s)
+09:56–10:40   19. À 50 nœuds, que gagne-t-on par rapport à V1 ?   (44 s)
+Le masque apporte le plus grand gain de livraison. V6 réduit ensuite le délai des paquets livrés, avec environ neuf heures d’entraînement contre trois minutes pour V1.
+
+10:40–11:25   20. V6 passe du grand au petit, pas l’inverse   (45 s)
+Ici on garde les poids et on change de réseau, sans réentraîner. Dernière ligne : entraîné à 50 nœuds, V6 livre tout à 10 et à 20. Première ligne : entraîné à 10, il ne livre que 36 % des paquets à 50. Explication possible, non testée : à 10 nœuds les meilleurs trajets font au plus 4 sauts, alors qu’à 50 nœuds 40 % sont plus longs. Sur trois autres réseaux de 50 nœuds, jamais vus, V6 livre entre 98,3 et 99,9 % des paquets. Ils sont tous de type Watts--Strogatz.
+
+11:25–11:27   21. Limites   (2 s)
+
+
+11:27–12:03   22. Notre simulateur reste simple   (36 s)
 Au départ, nous voulions plusieurs paquets et des files d’attente. Nous avons choisi un seul paquet par épisode pour réduire le coût des essais. Nos résultats portent donc sur le passage à l’échelle, pas sur la congestion. Autre limite : chaque taille correspond à un seul graphe d’entraînement. Pour la suite, nous ajouterions les files à 10 nœuds, puis nous entraînerions V6 sur plusieurs réseaux.
 
-13:00–13:40   15. Masquer d’abord, puis passer au graphe   (40 s)
+12:03–12:05   23. Conclusion   (2 s)
+
+
+12:05–12:40   24. Masquer d’abord, puis passer au graphe   (35 s)
 Notre hypothèse est validée à 50 nœuds : exclure les choix impossibles est ce qui aide le plus. V1 est simple et rapide. Si on peut payer plusieurs heures d’entraînement, V6 donne les meilleurs trajets sans grossir avec le réseau. Le Dueling n’apporte pas de gain mesurable. V2, V3 et V5 font moins bien que V1 à 50 nœuds. Merci.
 
-13:40–15:00   Marge pour les transitions et la fin de l’exposé.
+12:40–15:00   Marge pour les transitions.
 
-Annexe pour les questions — Résultats complets à 50 nœuds
+Annexe : résultats complets à 50 nœuds
 Diapositive de secours pour les questions. Moyenne et écart-type sur trois graines, 1 000 épisodes de test. Les durées viennent de plusieurs machines.
