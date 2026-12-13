@@ -1,5 +1,5 @@
-ROUTAGE DE PAQUETS PAR DQN — CONDUITE DE L’ORAL
-Durée prévue : 13:12 sur 15 minutes. Annexe réservée aux questions.
+﻿ROUTAGE DE PAQUETS PAR DQN — CONDUITE DE L’ORAL
+Durée prévue : 11:43 sur 15 minutes. Annexe réservée aux questions.
 
 00:00–00:18   01. Routage de paquets par DQN   (18 s)
 Bonjour. Nous avons travaillé tous les cinq sur le sujet 1, dans sa version réseau. Un paquet traverse un réseau, et un agent choisit le prochain routeur à chaque saut. Comment garder cet agent efficace quand le réseau passe de 10 à 50 nœuds ?
@@ -60,25 +60,19 @@ Sur le graphe, chaque nœud échange des messages avec ses voisins. Les mêmes p
 09:42–10:28   20. V6 reste stable quand le réseau grandit   (46 s)
 À gauche, l’écart à l’optimal, que le graphique appelle écart à l’oracle. À droite, la livraison. À 10 et 20 nœuds, les variantes sont presque au même niveau. La différence apparaît à 50 nœuds : V0, V2 et V3 se dégradent nettement, alors que V6, en violet, reste à 1,3 % d’écart et livre presque tous les paquets. V1 est à 3,4 %. Pour les questions : Dijkstra statique, qui ignore les charges, est à 2,4 % ; V6 fait mieux que lui avec chacune des trois graines.
 
-10:28–11:12   21. À 50 nœuds, que gagne-t-on par rapport à V1 ?   (44 s)
-Le masque apporte le plus grand gain de livraison. V6 réduit ensuite le délai des paquets livrés, avec environ neuf heures d’entraînement contre trois minutes pour V1.
-
-11:12–11:57   22. V6 passe du grand au petit, pas l’inverse   (45 s)
-Ici on garde les poids et on change de réseau, sans réentraîner. Dernière ligne : entraîné à 50 nœuds, V6 livre tout à 10 et à 20. Première ligne : entraîné à 10, il ne livre que 36 % des paquets à 50. Explication possible, non testée : à 10 nœuds les meilleurs trajets font au plus 4 sauts, alors qu’à 50 nœuds 40 % sont plus longs. Sur trois autres réseaux de 50 nœuds, jamais vus, V6 livre entre 98,3 et 99,9 % des paquets. Ils sont tous de type Watts--Strogatz.
-
-11:57–11:59   23. Limites   (2 s)
+10:28–10:30   21. Limites   (2 s)
 
 
-11:59–12:35   24. Notre simulateur reste simple   (36 s)
+10:30–11:06   22. Notre simulateur reste simple   (36 s)
 Au départ, nous voulions plusieurs paquets et des files d’attente. Nous avons choisi un seul paquet par épisode pour réduire le coût des essais. Nos résultats portent donc sur le passage à l’échelle, pas sur la congestion. Autre limite : chaque taille correspond à un seul graphe d’entraînement. Pour la suite, nous ajouterions les files à 10 nœuds, puis nous entraînerions V6 sur plusieurs réseaux.
 
-12:35–12:37   25. Conclusion   (2 s)
+11:06–11:08   23. Conclusion   (2 s)
 
 
-12:37–13:12   26. Masquer d’abord, puis passer au graphe   (35 s)
+11:08–11:43   24. Masquer d’abord, puis passer au graphe   (35 s)
 Notre hypothèse est validée à 50 nœuds : exclure les choix impossibles est ce qui aide le plus. V1 est simple et rapide. Si on peut payer plusieurs heures d’entraînement, V6 donne les meilleurs trajets sans grossir avec le réseau. Le Dueling n’apporte pas de gain mesurable. V2, V3 et V5 font moins bien que V1 à 50 nœuds. Merci.
 
-13:12–15:00   Marge pour les transitions.
+11:43–15:00   Marge pour les transitions.
 
 Annexe : résultats complets à 50 nœuds
 Diapositive de secours pour les questions. Moyenne et écart-type sur trois graines, 1 000 épisodes de test. Les durées viennent de plusieurs machines.
