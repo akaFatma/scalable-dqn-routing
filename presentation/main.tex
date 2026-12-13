@@ -77,28 +77,24 @@
 \texte{330}{137}{285}{18}{encre}{left}{Choisir le prochain saut}
 \fill[lilas] (645,61) rectangle ++(274,2);
 \texte{645}{72}{265}{18}{violet}{left}{\bfseries 02}
-\texte{645}{97}{273}{27}{prune}{left}{\bfseries Environnement}
-\texte{645}{137}{285}{18}{encre}{left}{Construire le réseau simulé}
+\texte{645}{97}{273}{27}{prune}{left}{\bfseries Protocole expérimental}
+\texte{645}{137}{285}{18}{encre}{left}{Simuler, entraîner et évaluer}
 \fill[lilas] (330,170) rectangle ++(274,2);
 \texte{330}{181}{265}{18}{violet}{left}{\bfseries 03}
-\texte{330}{206}{273}{27}{prune}{left}{\bfseries Méthode}
-\texte{330}{246}{285}{18}{encre}{left}{Entraîner et tester le DQN}
+\texte{330}{206}{273}{27}{prune}{left}{\bfseries Variantes}
+\texte{330}{246}{285}{18}{encre}{left}{Comparer les modèles V0 à V6}
 \fill[lilas] (645,170) rectangle ++(274,2);
 \texte{645}{181}{265}{18}{violet}{left}{\bfseries 04}
-\texte{645}{206}{273}{27}{prune}{left}{\bfseries Variantes}
-\texte{645}{246}{285}{18}{encre}{left}{Comparer les modèles V0 à V6}
+\texte{645}{206}{273}{27}{prune}{left}{\bfseries Résultats}
+\texte{645}{246}{285}{18}{encre}{left}{Livraison et délai}
 \fill[lilas] (330,279) rectangle ++(274,2);
 \texte{330}{290}{265}{18}{violet}{left}{\bfseries 05}
-\texte{330}{315}{273}{27}{prune}{left}{\bfseries Résultats}
-\texte{330}{355}{285}{18}{encre}{left}{Livraison et délai}
+\texte{330}{315}{273}{27}{prune}{left}{\bfseries Limites}
+\texte{330}{355}{285}{18}{encre}{left}{Ce que mesure le simulateur}
 \fill[lilas] (645,279) rectangle ++(274,2);
 \texte{645}{290}{265}{18}{violet}{left}{\bfseries 06}
-\texte{645}{315}{273}{27}{prune}{left}{\bfseries Limites}
-\texte{645}{355}{285}{18}{encre}{left}{Ce que mesure le simulateur}
-\fill[lilas] (330,388) rectangle ++(274,2);
-\texte{330}{399}{265}{18}{violet}{left}{\bfseries 07}
-\texte{330}{424}{273}{27}{prune}{left}{\bfseries Conclusion}
-\texte{330}{464}{285}{18}{encre}{left}{Quel modèle retenir ?}
+\texte{645}{315}{273}{27}{prune}{left}{\bfseries Conclusion}
+\texte{645}{355}{285}{18}{encre}{left}{Quel modèle retenir ?}
 \end{scope}\end{tikzpicture}
 \note{Nous partons du choix d’un voisin, puis nous comparons sept variantes sur les mêmes trajets.}
 \end{frame}
@@ -118,8 +114,8 @@
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries Le réseau grandit, pas les choix utiles}
 \imageplace{43}{108}{874}{figures/probleme.pdf}
 \texte{44}{436}{872}{25}{prune}{center}{{\bfseries À 50 nœuds, 92~\% des choix du DQN de base sont impossibles.}}
-\texte{44}{503}{700}{15}{gris}{left}{{\bfseries Problème}   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{4 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{{\bfseries Problème}   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{4 / 23}
 \end{scope}\end{tikzpicture}
 \note{Un DQN classique a une sortie par nœud : 10, 20, puis 50. Pourtant un routeur garde quatre voisins en moyenne. À 50 nœuds, seuls 8 \% des choix sont donc réalisables. Le réseau de neurones doit apprendre ce qui est impossible avant d’apprendre à bien router. Les trois dessins sont les vrais graphes du projet, de type Watts--Strogatz.}
 \end{frame}
@@ -136,17 +132,17 @@
 \texte{500}{294}{410}{25}{violet}{left}{{\bfseries Récompense}}
 \texte{500}{327}{416}{22}{encre}{left}{Moins le délai du lien (\ensuremath{\div} 10).\\ Nœud non voisin : \ensuremath{-}2.}
 \texte{500}{406}{416}{20}{gris}{left}{Délai = latence \ensuremath{\times} (1 + charge)\\ Fin : paquet livré, ou 64 décisions.}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   {\bfseries Environnement}   \textperiodcentered{}   Méthode   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{5 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{{\bfseries Problème}   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{5 / 23}
 \end{scope}\end{tikzpicture}
 \note{Voici l’exemple que nous suivrons pendant l’exposé. Le paquet est au nœud 9 et va au nœud 5. Les nombres violets sont les délais des trois liens possibles. Le délai vaut la latence de base fois un plus la charge. La charge est tirée au hasard au départ, puis reste fixe. L’agent ne voit que les charges des liens voisins. L’état contient aussi un compteur de décisions. Si l’agent choisit un nœud non voisin, le paquet reste sur place et la récompense est de moins 2.}
 \end{frame}
 
-% ===== 6. Environnement de simulation
+% ===== 6. Protocole expérimental
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \fond{prune}
-\texte{62}{230}{836}{53}{blanc}{center}{\bfseries Environnement de simulation}
+\texte{62}{230}{836}{53}{blanc}{center}{\bfseries Protocole expérimental}
 \end{scope}\end{tikzpicture}
 \note{}
 \end{frame}
@@ -173,49 +169,13 @@
 \texte{674}{252}{218}{19}{encre}{left}{Gestion des épisodes et des actions}
 \bloc{44}{414}{872}{59}{prune}{12}
 \texte{64}{431}{832}{18}{blanc}{center}{\bfseries 3 graines par variante et taille \textperiodcentered{} mêmes 1 000 épisodes de test}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   {\bfseries Environnement}   \textperiodcentered{}   Méthode   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{7 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   {\bfseries Protocole expérimental}   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{7 / 23}
 \end{scope}\end{tikzpicture}
 \note{Nous testons trois tailles d'une même famille de graphes Watts--Strogatz : 10, 20 et 50 nœuds, avec k=4 et p=0,1. Le graphe principal est fixe pour chaque taille, avec la graine 42. Les latences de base des liens, tirées entre 1 et 5, utilisent la graine 100; la charge varie selon l'épisode. NetworkX construit les graphes et Gymnasium structure notre environnement. Chaque variante est entraînée avec trois graines par taille, puis comparée sur les mêmes 1 000 épisodes de test. Les graines d'entraînement ne sont pas des graines de topologie.}
 \end{frame}
 
-% ===== 8. Méthode
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
-\fond{prune}
-\texte{62}{230}{836}{53}{blanc}{center}{\bfseries Méthode}
-\end{scope}\end{tikzpicture}
-\note{}
-\end{frame}
-
-% ===== 9. Le DQN apprend par essais et erreurs
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
-\texte{44}{36}{872}{34}{prune}{left}{\bfseries Le DQN apprend par essais et erreurs}
-\bloc{44}{116}{272}{134}{clair}{10}
-\texte{64}{132}{240}{25}{violet}{left}{{\bfseries 1. Choisir}}
-\texte{64}{174}{246}{21}{encre}{left}{Au hasard au début,\\ puis le meilleur score.}
-\bloc{344}{116}{272}{134}{clair}{10}
-\texte{364}{132}{240}{25}{violet}{left}{{\bfseries 2. Mémoriser}}
-\texte{364}{174}{246}{21}{encre}{left}{Garder le saut, son délai\\ et la suite.}
-\bloc{644}{116}{272}{134}{clair}{10}
-\texte{664}{132}{240}{25}{violet}{left}{{\bfseries 3. Corriger}}
-\texte{664}{174}{246}{21}{encre}{left}{Rapprocher les scores\\ de la cible.}
-\fleche{319}{183}{341}{183}{violet}
-\fleche{619}{183}{641}{183}{violet}
-\ligne{780}{254}{780}{290}{violet}
-\ligne{780}{290}{180}{290}{violet}
-\fleche{180}{290}{180}{256}{violet}
-\texte{230}{298}{500}{19}{gris}{center}{on recommence, 300~000 décisions au total}
-\texte{44}{366}{872}{28}{prune}{center}{{\bfseries Cible = récompense + 0,99 \ensuremath{\times} meilleur score suivant}}
-\texte{44}{416}{872}{21}{encre}{center}{Un score estime donc tout le trajet restant, pas seulement le prochain lien.}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   {\bfseries Méthode}   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{9 / 25}
-\end{scope}\end{tikzpicture}
-\note{Le réseau Q donne un score à chaque choix. Au début l’agent explore au hasard, puis il suit de plus en plus ses scores : epsilon passe de 1 à 0,05 sur les 90 000 premières décisions. Chaque saut va dans une mémoire de 100 000 transitions. Toutes les 4 décisions, on tire 64 exemples et on corrige le réseau. La cible utilise une copie figée du réseau, mise à jour tous les 1 000 ajustements. Au dernier saut, la cible est seulement la récompense. Référence : Mnih et al., 2015.}
-\end{frame}
-
-% ===== 10. Même entraînement, même test pour tous
+% ===== 8. Même entraînement, même test pour tous
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries Même entraînement, même test pour tous}
@@ -233,13 +193,13 @@
 \texte{496}{288}{420}{25}{prune}{left}{{\bfseries Écart à l’oracle}}
 \texte{496}{322}{420}{21}{encre}{left}{Délai en trop face au meilleur trajet.\\ Plus bas, c’est mieux.}
 \texte{44}{414}{872}{20}{gris}{left}{Oracle : Dijkstra qui connaît tous les délais.\\ Dijkstra statique : il ignore les charges.}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   {\bfseries Méthode}   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{10 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   {\bfseries Protocole expérimental}   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{8 / 23}
 \end{scope}\end{tikzpicture}
 \note{Toutes les variantes ont le même budget et les mêmes 1 000 trajets de test. Chacune est entraînée trois fois par taille, avec trois graines. Nous lisons toujours deux mesures ensemble. La livraison est la part des paquets arrivés. L’écart à l’oracle est le délai en trop face au meilleur trajet possible, calculé sur les paquets livrés. L’oracle est un Dijkstra qui connaît tous les délais. Dijkstra statique ne connaît que les latences de base.}
 \end{frame}
 
-% ===== 11. Variantes
+% ===== 9. Variantes
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \fond{prune}
@@ -248,7 +208,7 @@
 \note{}
 \end{frame}
 
-% ===== 12. Sept variantes, une idée à la fois
+% ===== 10. Sept variantes, une idée à la fois
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries Sept variantes, une idée à la fois}
@@ -277,13 +237,13 @@
 \fleche{665}{148}{715}{148}{violet}
 \bloc{718}{112}{198}{72}{clair}{10}
 \texte{722}{124.0}{190}{20}{prune}{center}{{\bfseries V3}\\ Embeddings}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{12 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{10 / 23}
 \end{scope}\end{tikzpicture}
 \note{Pour savoir ce qui améliore vraiment le résultat, nous changeons une seule idée à la fois. V1 ajoute le masque à V0. Ensuite, quatre pistes partent de V1 : une case par voisin, le Dueling, les zones et le réseau de graphe. Seule V3 prolonge V2.}
 \end{frame}
 
-% ===== 13. V1 : cacher les choix impossibles
+% ===== 11. V1 : cacher les choix impossibles
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries V1 : cacher les choix impossibles}
@@ -296,13 +256,13 @@
 \texte{698}{274}{210}{42}{prune}{left}{{\bfseries 3,4~\%}}
 \texte{698}{326}{210}{19}{encre}{left}{d’écart à l’oracle\\ (V0 : 30,1~\%)}
 \texte{44}{440}{872}{23}{prune}{left}{{\bfseries La livraison passe de 25,6~\% à 99,5~\%, sans paramètre en plus.}}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{13 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{11 / 23}
 \end{scope}\end{tikzpicture}
 \note{Prenons le routeur 7 du réseau à 50 nœuds. Dans V0, les 50 choix sont ouverts. Dans V1, il ne reste que ses quatre voisins : on remplace le score des autres par une très grande valeur négative. Le masque agit à trois endroits : l’exploration, le choix du meilleur score, et le calcul de la cible. Le nombre de paramètres ne change pas. C’est le gain le plus important du projet. Référence : Huang et Ontañón.}
 \end{frame}
 
-% ===== 14. V2 et V3 : un réseau plus petit livre moins
+% ===== 12. V2 et V3 : un réseau plus petit livre moins
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries V2 et V3 : un réseau plus petit livre moins}
@@ -353,13 +313,13 @@
 \texte{638}{334}{270}{25}{prune}{left}{{\bfseries V3 : 87,5~\% livrés}}
 \texte{638}{372}{270}{20}{encre}{left}{22~949 paramètres}
 \texte{44}{440}{872}{23}{prune}{left}{{\bfseries À 50 nœuds, moins de paramètres, mais aussi moins de paquets livrés.}}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{14 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{12 / 23}
 \end{scope}\end{tikzpicture}
 \note{V2 remplace les 50 sorties par 5 cases, car un routeur a au plus cinq voisins. Mais la case 1 désigne un nœud différent selon le routeur. C’est une explication possible de la baisse, que nous n’avons pas testée seule. V3 garde ces cases et décrit chaque nœud par 16 valeurs apprises. À 50 nœuds, les deux livrent moins que V1. L’écart à l’oracle est de 13,6 \% pour V2 et de 23 \% pour V3.}
 \end{frame}
 
-% ===== 15. V4 Dueling : séparer la situation et le choix
+% ===== 13. V4 Dueling : séparer la situation et le choix
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries V4 Dueling : séparer la situation et le choix}
@@ -386,13 +346,13 @@
 \texte{698}{274}{210}{42}{prune}{left}{{\bfseries 3,7~\%}}
 \texte{698}{326}{210}{19}{encre}{left}{d’écart à l’oracle\\ (V1 : 3,4~\%)}
 \texte{44}{440}{872}{23}{prune}{left}{{\bfseries Équivalent à V1 : pas de gain mesurable.}}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{15 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{13 / 23}
 \end{scope}\end{tikzpicture}
 \note{Le Dueling sépare deux questions. V : suis-je dans une bonne situation ? A : ce choix est-il meilleur que les autres ? On les recombine pour obtenir le score. V4 garde le masque de V1. À 50 nœuds, V4 est équivalent à V1 : la différence est plus petite que la variation entre graines. Référence : Wang et al., 2016.}
 \end{frame}
 
-% ===== 16. V5 Zones : une zone, puis un voisin
+% ===== 14. V5 Zones : une zone, puis un voisin
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries V5 Zones : une zone, puis un voisin}
@@ -404,26 +364,26 @@
 \texte{698}{274}{210}{42}{prune}{left}{{\bfseries 5,6~\%}}
 \texte{698}{326}{210}{19}{encre}{left}{d’écart à l’oracle\\ (V1 : 3,4~\%)}
 \texte{44}{440}{872}{23}{prune}{left}{{\bfseries Moins bon que V1 : choisir en deux temps n’aide pas ici.}}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{16 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{14 / 23}
 \end{scope}\end{tikzpicture}
 \note{V5 découpe les nœuds en trois zones fixes, selon leur numéro. L’agent choisit une zone qui contient un voisin, puis un voisin dans cette zone. Ici, la zone B n’a aucun voisin du nœud 9 : elle est exclue. Les deux décisions comptent pour un seul saut. À 50 nœuds, V5 livre moins que V1. Explication possible : les raccourcis du graphe relient des zones éloignées.}
 \end{frame}
 
-% ===== 17. V6 GNN : l’information circule avant le choix
+% ===== 15. V6 GNN : l’information circule avant le choix
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries V6 GNN : l’information circule avant le choix}
 \texte{44}{84}{872}{20}{encre}{left}{Un GNN lit le réseau comme un graphe : chaque nœud échange des messages avec ses voisins.}
 \imageplace{55}{118}{850}{figures/v6_principe.pdf}
 \texte{44}{446}{872}{23}{prune}{center}{{\bfseries Tous les nœuds partagent les mêmes poids : le modèle ne grossit pas avec le réseau.}}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{17 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   {\bfseries Variantes}   \textperiodcentered{}   Résultats   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{15 / 23}
 \end{scope}\end{tikzpicture}
 
 \end{frame}
 
-% ===== 18. Résultats
+% ===== 16. Résultats
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \fond{prune}
@@ -432,32 +392,32 @@
 \note{}
 \end{frame}
 
-% ===== 19. À 50 nœuds, V6 est le plus précis, V1 coûte peu
+% ===== 17. À 50 nœuds, V6 est le plus précis, V1 coûte peu
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries À 50 nœuds, V6 est le plus précis, V1 coûte peu}
 \imageplace{43}{102}{874}{figures/resultats_50.pdf}
 \texte{44}{444}{872}{18}{gris}{left}{Moyenne de trois graines. Écart mesuré sur les paquets livrés. Durée d’entraînement sur CPU.}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   Variantes   \textperiodcentered{}   {\bfseries Résultats}   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{19 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   Variantes   \textperiodcentered{}   {\bfseries Résultats}   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{17 / 23}
 \end{scope}\end{tikzpicture}
 \note{À gauche, la livraison. V0 ne livre qu’un paquet sur quatre. V1, V4 et V6 livrent au moins 99 \%. Au milieu, l’écart à l’oracle : V6 est à 1,3 \%, V1 à 3,4 \%. À droite, le prix : parmi ceux qui livrent bien, V1 s’entraîne en 3 minutes, V6 en plus de 9 heures. Les durées viennent de plusieurs machines, ce sont des ordres de grandeur. À 10 et 20 nœuds, toutes les variantes livrent presque tout.}
 \end{frame}
 
-% ===== 20. V6 reste stable quand le réseau grandit
+% ===== 18. V6 reste stable quand le réseau grandit
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries V6 reste stable quand le réseau grandit}
 \imageplace{70}{90}{820}{figures/comparaison_notebook.png}
 \texte{44}{424}{872}{24}{prune}{center}{{\bfseries À 50 nœuds, V6 a le plus faible écart et la meilleure livraison.}}
 
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   Variantes   \textperiodcentered{}   {\bfseries Résultats}   \textperiodcentered{}   Limites}
-\texte{816}{503}{100}{15}{gris}{right}{20 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   Variantes   \textperiodcentered{}   {\bfseries Résultats}   \textperiodcentered{}   Limites}
+\texte{816}{503}{100}{15}{gris}{right}{18 / 23}
 \end{scope}\end{tikzpicture}
 \note{À gauche, l’écart à l’optimal, que le graphique appelle écart à l’oracle. À droite, la livraison. À 10 et 20 nœuds, les variantes sont presque au même niveau. La différence apparaît à 50 nœuds : V0, V2 et V3 se dégradent nettement, alors que V6, en violet, reste à 1,3 \% d’écart et livre presque tous les paquets. V1 est à 3,4 \%. Pour les questions : Dijkstra statique, qui ignore les charges, est à 2,4 \% ; V6 fait mieux que lui avec chacune des trois graines.}
 \end{frame}
 
-% ===== 21. Limites
+% ===== 19. Limites
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \fond{prune}
@@ -466,7 +426,7 @@
 \note{}
 \end{frame}
 
-% ===== 22. Notre simulateur reste simple
+% ===== 20. Notre simulateur reste simple
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries Notre simulateur reste simple}
@@ -483,13 +443,13 @@
 \bloc{490}{378}{50}{50}{violet}{10}
 \texte{494}{388.6}{42}{24}{blanc}{center}{{\bfseries 2}}
 \texte{556}{376}{360}{22}{encre}{left}{Entraîner V6 sur plusieurs\\ réseaux à la fois.}
-\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Environnement   \textperiodcentered{}   Méthode   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   {\bfseries Limites}}
-\texte{816}{503}{100}{15}{gris}{right}{22 / 25}
+\texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   {\bfseries Limites}}
+\texte{816}{503}{100}{15}{gris}{right}{20 / 23}
 \end{scope}\end{tikzpicture}
 \note{Au départ, nous voulions plusieurs paquets et des files d’attente. Nous avons choisi un seul paquet par épisode pour réduire le coût des essais. Nos résultats portent donc sur le passage à l’échelle, pas sur la congestion. Autre limite : chaque taille correspond à un seul graphe d’entraînement. Pour la suite, nous ajouterions les files à 10 nœuds, puis nous entraînerions V6 sur plusieurs réseaux.}
 \end{frame}
 
-% ===== 23. Conclusion
+% ===== 21. Conclusion
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \fond{prune}
@@ -498,7 +458,7 @@
 \note{}
 \end{frame}
 
-% ===== 24. Masquer d’abord, puis passer au graphe
+% ===== 22. Masquer d’abord, puis passer au graphe
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \fond{prune}
@@ -523,7 +483,7 @@
 \note{Notre hypothèse est validée à 50 nœuds : exclure les choix impossibles est ce qui aide le plus. V1 est simple et rapide. Si on peut payer plusieurs heures d’entraînement, V6 donne les meilleurs trajets sans grossir avec le réseau. Le Dueling n’apporte pas de gain mesurable. V2, V3 et V5 font moins bien que V1 à 50 nœuds. Merci.}
 \end{frame}
 
-% ===== 25. Annexe : résultats complets à 50 nœuds
+% ===== 23. Annexe : résultats complets à 50 nœuds
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
 \texte{44}{36}{872}{34}{prune}{left}{\bfseries Annexe : résultats complets à 50 nœuds}
