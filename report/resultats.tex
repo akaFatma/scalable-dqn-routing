@@ -94,7 +94,7 @@ Les modèles sont aussi testés sur trois graphes inédits de même famille (gra
 
 \section{Limites, perspectives et conclusion}
 \point{Ce que représentait le trafic dans la conception initiale.}
-Les notes envisagent des paquets concurrents, une file FIFO finie par lien orienté et des rejets à saturation. Un processus de Poisson modulé par une chaîne de Markov à deux états (MMPP) devait alterner charge ordinaire et rafales. Les arrivées auraient été exogènes, mais les files, l'attente, les pertes et la congestion auraient dépendu des décisions collectives. Le groupe envisageait aussi de tester des traces de trafic réelles.
+Nous avions envisagé des paquets concurrents, une file FIFO finie par lien orienté et des rejets à saturation. Un processus de Poisson modulé par une chaîne de Markov à deux états (MMPP) devait alterner charge ordinaire et rafales. Les arrivées auraient été exogènes, mais les files, l'attente, les pertes et la congestion auraient dépendu des décisions collectives. Nous avions aussi envisagé de tester des traces de trafic réelles.
 
 \point{Ce qui a été conservé.}
 Pour concentrer le budget CPU sur la comparaison des sept architectures, le simulateur conserve un paquet, les latences hétérogènes et une charge locale qui varie d'un épisode au suivant. Il ne met en œuvre ni arrivées concurrentes ni files, saturation, pertes par débordement ou rafales. La seule cause de non-livraison est l'échéance de 64 décisions.
@@ -112,8 +112,9 @@ Sur les PC portables du groupe, un entraînement de V6 à 50 nœuds prenait déj
 
 \point{Conclusion.} L'hypothèse sur le masque est soutenue sur les graphes étudiés. À 50 nœuds, V1 apporte le plus grand gain de livraison par rapport à sa base et reste rapide à entraîner. La compression des sorties ou des identifiants ne suffit pas à préserver les trajets. V6 obtient le meilleur écart moyen à l'oracle et le meilleur taux moyen de livraison sur le graphe de 50 nœuds. Pour un entraînement court sur PC portable, nous retenons donc V1. Si la priorité est de réduire le délai des paquets livrés, V6 offre le meilleur résultat sur le graphe étudié. Le transfert à poids figés dépend toutefois de la taille du réseau sur lequel V6 a appris.
 
-\section{Organisation du travail et sources du projet}
-\point{Déroulement.} Nous nous sommes d'abord familiarisées avec le sujet en examinant le choix du prochain saut et les difficultés liées à l'augmentation du nombre de nœuds. Les lectures et les échanges sur les files d'attente, le coût d'un saut et les actions impossibles ont permis de fixer un environnement commun. Nous avons ensuite réparti les variantes, comparé leurs résultats sur les mêmes épisodes et réuni les expériences dans le notebook final. \textbf{Les cinq membres du groupe ont rédigé ensemble le rapport et préparé la présentation.}
+\clearpage
+\section{Organisation du travail}
+Nous avons d'abord étudié le sujet et défini un environnement commun, puis réparti le développement des variantes. Les entraînements et les comparaisons ont accompagné leur mise au point. \textbf{Les cinq membres du groupe ont rédigé ensemble le rapport et préparé la présentation.}
 
 \begin{table}[H]\centering\small
 \caption{Répartition des contributions techniques au sein du groupe.}\label{tab:equipe}
@@ -127,11 +128,25 @@ Zitouni Rania & Réseau neuronal de graphe (V6).\\\bottomrule
 \end{tabularx}
 \end{table}
 
-\point{Chronologie du travail.} Le dépôt est créé le 3 décembre 2026. Du 6 au 8 décembre, les premières versions de l’environnement et du DQN sont intégrées dans un notebook autonome. Les résultats du routage par zones sont ajoutés le 9 décembre, puis la variante Dueling le 10. Le 11 décembre, les expériences sont réunies dans le notebook final et les dernières graines à 50 nœuds sont intégrées. Les 12 et 13 décembre sont consacrés à la mise en forme et à la révision du rapport et de la présentation. L’historique Git permet de dater ces intégrations. Les lectures et les essais qui les précèdent ont été menés en parallèle par les membres du groupe.
-
-\point{Retrouver les chiffres.} L'énoncé figure dans \chemin{resources/Sujets de projet_Siq.pdf} et les pistes de conception dans \chemin{resources/notes.docx}. Le notebook \chemin{colab_training.ipynb} se trouve à la racine. Sa section 6 décrit les variantes, sa section 8 l'entraînement et sa section 10 les analyses. Les 63 fichiers de test et neuf fichiers de transfert se trouvent dans \chemin{results/}. Les agrégats proviennent de \chemin{comparaison_variantes.csv} et de \chemin{transfert_v6.csv}. La section 10 régénère les tableaux et figures depuis les JSON avec la liste d'entraînement vide.
-
-Les résultats utilisent la numérotation du notebook final, avec V4 pour Dueling, V5 pour les zones et V6 pour le GNN.
+\begin{table}[H]\centering
+\caption{Chronologie du projet en décembre 2026.}\label{tab:chronologie}
+\medskip
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{prune}}l@{\hspace{1cm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Date & \textbf{Travail réalisé}\\
+\midrule
+3 décembre  & Création du dépôt du projet.\\[5pt]
+6 décembre  & Première version du simulateur, du DQN et des tests.\\[5pt]
+7 décembre  & Mise en place du notebook d’entraînement sur Colab.\\[5pt]
+8 décembre  & Regroupement du code de routage dans un notebook autonome.\\[5pt]
+9 décembre  & Évaluation du routage par zones (V5) et comparaison avec V1.\\[5pt]
+10 décembre & Ajout de la variante Dueling DQN (V4).\\[5pt]
+11 décembre & Regroupement des sept variantes et ajout des derniers résultats de V4 et V6 à 50 nœuds.\\[5pt]
+12 décembre & Première version du rapport et des diapositives.\\[5pt]
+13 décembre & Révision des illustrations du rapport et de l’organisation des diapositives.\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \clearpage
 \phantomsection\addcontentsline{toc}{section}{Références}
