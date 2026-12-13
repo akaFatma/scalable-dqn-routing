@@ -1,5 +1,5 @@
 ﻿ROUTAGE DE PAQUETS PAR DQN — CONDUITE DE L’ORAL
-Durée prévue : 10:47 sur 15 minutes. Annexe réservée aux questions.
+Durée prévue : 10:52 sur 15 minutes. Annexe réservée aux questions.
 
 00:00–00:18   01. Routage de paquets par DQN   (18 s)
 Bonjour. Nous avons travaillé tous les cinq sur le sujet 1, dans sa version réseau. Un paquet traverse un réseau, et un agent choisit le prochain routeur à chaque saut. Comment garder cet agent efficace quand le réseau passe de 10 à 50 nœuds ?
@@ -58,15 +58,18 @@ Sur le graphe, chaque nœud échange des messages avec ses voisins. Les mêmes p
 
 
 09:34–10:10   20. Notre simulateur reste simple   (36 s)
-Au départ, nous voulions plusieurs paquets et des files d’attente. Nous avons choisi un seul paquet par épisode pour réduire le coût des essais. Nos résultats portent donc sur le passage à l’échelle, pas sur la congestion. Autre limite : chaque taille correspond à un seul graphe d’entraînement. Pour la suite, nous ajouterions les files à 10 nœuds, puis nous entraînerions V6 sur plusieurs réseaux.
+Dans notre simulateur, les paquets circulent un par un. Pendant le trajet, la charge des liens reste fixe. Dans un vrai réseau, plusieurs paquets peuvent arriver en même temps et devoir attendre. Pour étudier ces attentes, on commencerait par ajouter des files sur un réseau de dix nœuds. On aimerait aussi entraîner V6 sur plusieurs réseaux pour voir si ses résultats se confirment.
 
 10:10–10:12   21. Conclusion   (2 s)
 
 
 10:12–10:47   22. Masquer d’abord, puis passer au graphe   (35 s)
-Notre hypothèse est validée à 50 nœuds : exclure les choix impossibles est ce qui aide le plus. V1 est simple et rapide. Si on peut payer plusieurs heures d’entraînement, V6 donne les meilleurs trajets sans grossir avec le réseau. Le Dueling n’apporte pas de gain mesurable. V2, V3 et V5 font moins bien que V1 à 50 nœuds. Merci.
+À cinquante nœuds, le changement le plus efficace est aussi le plus simple : laisser le routeur choisir uniquement parmi ses voisins. Avec ce masque, V1 livre plus de 99 % des paquets après environ trois minutes d’entraînement. V6 trouve des trajets encore plus rapides, mais son entraînement prend plus de neuf heures dans nos essais. On retiendrait donc V1 si on veut entraîner le modèle rapidement, et V6 si la priorité est de réduire le délai de livraison.
 
-10:47–15:00   Marge pour les transitions.
+10:47–10:52   23. Questions   (5 s)
+Merci. Nous sommes prêts pour vos questions.
+
+10:52–15:00   Marge pour les transitions.
 
 Annexe : résultats complets à 50 nœuds
 Diapositive de secours pour les questions. Moyenne et écart-type sur trois graines, 1 000 épisodes de test. Les durées viennent de plusieurs machines.
