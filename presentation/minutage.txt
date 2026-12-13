@@ -57,8 +57,8 @@ Sur le graphe, chaque nœud échange des messages avec ses voisins. Les mêmes p
 09:32–09:34   19. Limites   (2 s)
 
 
-09:34–10:10   20. Notre simulateur reste simple   (36 s)
-Dans notre simulateur, les paquets circulent un par un. Pendant le trajet, la charge des liens reste fixe. Dans un vrai réseau, plusieurs paquets peuvent arriver en même temps et devoir attendre. Pour étudier ces attentes, on commencerait par ajouter des files sur un réseau de dix nœuds. On aimerait aussi entraîner V6 sur plusieurs réseaux pour voir si ses résultats se confirment.
+09:34–10:10   20. Trafic, topologies et budget de calcul   (36 s)
+Nous avons simulé un seul paquet à la fois, avec une charge fixe sur chaque lien pendant le trajet. Pour étudier la congestion, il faudrait envoyer des paquets en rafales et mesurer combien attendent ou sont perdus quand une file est pleine. Autre limite : nous avons testé V6 sur de nouveaux graphes, mais nous l’avons entraîné sur un seul graphe par taille. À cinquante nœuds, un entraînement prenait déjà plus de neuf heures en moyenne. Avec le temps de calcul disponible sur nos portables, nous avons dû reporter ces deux expériences.
 
 10:10–10:12   21. Conclusion   (2 s)
 

@@ -426,27 +426,23 @@
 \note{}
 \end{frame}
 
-% ===== 20. Notre simulateur reste simple
+% ===== 20. Trafic, topologies et budget de calcul
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
-\texte{44}{36}{872}{34}{prune}{left}{\bfseries Notre simulateur reste simple}
-\bloc{44}{112}{426}{184}{clair}{10}
-\bloc{490}{112}{426}{184}{filet}{10}
-\texte{66}{128}{390}{25}{prune}{left}{{\bfseries Ce que nous avons testé}}
-\texte{66}{174}{390}{22}{encre}{left}{Un seul paquet à la fois\\ Charges fixes pendant le trajet\\ Pas de file d’attente}
-\texte{512}{128}{390}{25}{prune}{left}{{\bfseries Un vrai réseau}}
-\texte{512}{174}{390}{22}{encre}{left}{Beaucoup de paquets\\ Charges qui changent\\ Files d’attente et pertes}
-\texte{44}{328}{872}{25}{violet}{left}{{\bfseries La suite}}
-\bloc{44}{378}{50}{50}{violet}{10}
-\texte{48}{388.6}{42}{24}{blanc}{center}{{\bfseries 1}}
-\texte{110}{376}{360}{22}{encre}{left}{Ajouter des files d’attente\\ à 10 nœuds, puis agrandir.}
-\bloc{490}{378}{50}{50}{violet}{10}
-\texte{494}{388.6}{42}{24}{blanc}{center}{{\bfseries 2}}
-\texte{556}{376}{360}{22}{encre}{left}{Entraîner V6 sur plusieurs\\ réseaux à la fois.}
+\bloc{44}{369}{872}{106}{clair}{10}
+\texte{44}{36}{872}{34}{prune}{left}{\bfseries Trafic, topologies et budget de calcul}
+\texte{44}{115}{420}{25}{violet}{left}{\bfseries Trafic simulé}
+\texte{44}{164}{406}{22}{encre}{left}{Un paquet par épisode. La charge des liens reste fixe pendant le trajet.}
+\texte{44}{248}{406}{22}{encre}{left}{À tester : des arrivées en rafales et des files FIFO de capacité limitée pour mesurer l’attente et les pertes.}
+\texte{500}{115}{416}{25}{violet}{left}{\bfseries Topologies d’entraînement}
+\texte{500}{164}{410}{22}{encre}{left}{Un seul graphe par taille. Les trois graines font varier l’apprentissage.}
+\texte{500}{248}{410}{22}{encre}{left}{V6 a été testé sur des graphes inédits. Il reste à l’entraîner sur plusieurs topologies.}
+\texte{64}{389}{830}{23}{prune}{left}{\bfseries À 50 nœuds, un entraînement de V6 prenait en moyenne 9 h 18.}
+\texte{64}{430}{825}{20}{encre}{left}{Le budget CPU de nos portables nous a conduites à reporter ces deux expériences.}
 \texte{44}{503}{700}{15}{gris}{left}{Problème   \textperiodcentered{}   Protocole expérimental   \textperiodcentered{}   Variantes   \textperiodcentered{}   Résultats   \textperiodcentered{}   {\bfseries Limites}}
 \texte{816}{503}{100}{15}{gris}{right}{20 / 24}
 \end{scope}\end{tikzpicture}
-\note{Dans notre simulateur, les paquets circulent un par un. Pendant le trajet, la charge des liens reste fixe. Dans un vrai réseau, plusieurs paquets peuvent arriver en même temps et devoir attendre. Pour étudier ces attentes, on commencerait par ajouter des files sur un réseau de dix nœuds. On aimerait aussi entraîner V6 sur plusieurs réseaux pour voir si ses résultats se confirment.}
+\note{Nous avons simulé un seul paquet à la fois, avec une charge fixe sur chaque lien pendant le trajet. Pour étudier la congestion, il faudrait envoyer des paquets en rafales et mesurer combien attendent ou sont perdus quand une file est pleine. Autre limite : nous avons testé V6 sur de nouveaux graphes, mais nous l’avons entraîné sur un seul graphe par taille. À cinquante nœuds, un entraînement prenait déjà plus de neuf heures en moyenne. Avec le temps de calcul disponible sur nos portables, nous avons dû reporter ces deux expériences.}
 \end{frame}
 
 % ===== 21. Conclusion
@@ -461,23 +457,15 @@
 % ===== 22. Masquer d’abord, puis passer au graphe
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=.0166666667cm,y=-.0166666667cm]
-\fond{prune}
-\texte{55}{88}{850}{38}{blanc}{left}{\bfseries Masquer d’abord, puis passer au graphe}
-\texte{55}{52}{850}{21}{lilas}{left}{Comment garder un DQN efficace quand le réseau grandit ?}
-\bloc{55}{172}{275}{230}{nuit}{10}
-\texte{77}{190}{240}{25}{lilas}{left}{{\bfseries V1 Masque}}
-\texte{77}{232}{240}{48}{blanc}{left}{{\bfseries 99,5~\%}}
-\texte{77}{300}{240}{21}{blanc}{left}{de paquets livrés}
-\texte{77}{346}{240}{21}{lilas}{left}{3~min d’entraînement}
-\bloc{350}{172}{275}{230}{nuit}{10}
-\texte{372}{190}{240}{25}{lilas}{left}{{\bfseries V6 GNN}}
-\texte{372}{232}{240}{48}{blanc}{left}{{\bfseries 1,3~\%}}
-\texte{372}{300}{240}{21}{blanc}{left}{d’écart à l’oracle}
-\texte{372}{346}{240}{21}{lilas}{left}{9,3~h d’entraînement}
-\bloc{645}{172}{260}{230}{nuit}{10}
-\texte{667}{190}{230}{25}{lilas}{left}{{\bfseries Les autres}}
-\texte{667}{238}{230}{21}{blanc}{left}{{\bfseries V4} : équivalent à V1}
-\texte{667}{282}{230}{21}{blanc}{left}{{\bfseries V2, V3, V5} :\\ moins bons que V1\\ à 50 nœuds}
+\fond{blanc}
+\texte{55}{54}{850}{38}{prune}{left}{\bfseries Masquer d’abord, puis passer au graphe}
+\texte{55}{125}{850}{22}{gris}{left}{Résultats à 50 nœuds}
+\texte{55}{195}{850}{28}{prune}{left}{\bfseries V1 · Masque}
+\texte{55}{241}{850}{24}{encre}{left}{99,5~\% de paquets livrés après 3 minutes d’entraînement.}
+\texte{55}{313}{850}{28}{prune}{left}{\bfseries V6 · GNN}
+\texte{55}{359}{850}{24}{encre}{left}{1,3~\% d’écart à l’oracle après 9,3 heures d’entraînement.}
+\texte{55}{458}{850}{19}{gris}{left}{V4 reste proche de V1. V2, V3 et V5 livrent moins de paquets que V1.}
+\texte{816}{503}{100}{15}{gris}{right}{22 / 24}
 \end{scope}\end{tikzpicture}
 \note{À cinquante nœuds, le changement le plus efficace est aussi le plus simple : laisser le routeur choisir uniquement parmi ses voisins. Avec ce masque, V1 livre plus de 99 \% des paquets après environ trois minutes d’entraînement. V6 trouve des trajets encore plus rapides, mais son entraînement prend plus de neuf heures dans nos essais. On retiendrait donc V1 si on veut entraîner le modèle rapidement, et V6 si la priorité est de réduire le délai de livraison.}
 \end{frame}
@@ -508,7 +496,7 @@
 \rowcolor{blanc}\rule[-5.5pt]{0pt}{17.1pt}\bfseries Dijkstra statique & 100,00 & 2,41 & -- & --\\
 \end{tabular}};
 \texte{44}{444}{872}{18}{gris}{left}{Moyenne \ensuremath{\pm} écart-type sur trois graines. 1~000 trajets de test identiques pour tous.}
-\texte{816}{503}{100}{15}{gris}{right}{Annexe}
+\texte{816}{503}{100}{15}{gris}{right}{24 / 24}
 \end{scope}\end{tikzpicture}
 \note{Diapositive de secours pour les questions. Moyenne et écart-type sur trois graines, 1 000 épisodes de test. Les durées viennent de plusieurs machines.}
 \end{frame}
