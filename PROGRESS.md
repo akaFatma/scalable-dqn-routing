@@ -29,8 +29,11 @@
 | V1 | Masque les actions qui ne mènent pas à un voisin pendant l'exploration, le choix glouton et le calcul de la cible. |
 | V2 | Trie les voisins par identifiant et utilise un emplacement d'action par voisin; la largeur de sortie dépend du degré maximal. |
 | V3 | Comme V2, mais remplace les one-hot du nœud courant et de la destination par des embeddings appris de dimension fixe. |
+| V4 | Comme V1, avec une tête Dueling : une valeur d'état et un avantage par action. |
+| V5 | Comme V1, avec un choix hiérarchique : une zone, puis un voisin de cette zone. |
+| V6 | Comme V1, avec un réseau de neurones sur graphe (GNN). |
 
-Toutes les variantes utilisent un MLP, DQN vanilla, mémoire de rejeu uniforme,
+Les variantes V0 à V5 utilisent un MLP, V6 un GNN. Toutes utilisent DQN vanilla, mémoire de rejeu uniforme,
 réseau cible, perte Huber et RMSProp. Les masques sont appliqués selon la
 définition de chaque variante.
 
@@ -46,7 +49,7 @@ définition de chaque variante.
   les délais réels de l'épisode.
 - Les résultats ci-dessous sont la moyenne ± l'écart-type entre graines
   (trois graines). Les figures sont dans [`results/figures/`](results/figures/)
-  et les données agrégées dans [`results/comparison_summary.csv`](results/comparison_summary.csv).
+  et les données agrégées dans [`results/comparaison_variantes.csv`](results/comparaison_variantes.csv).
 
 ## Comment lire les métriques
 
@@ -76,21 +79,31 @@ définition de chaque variante.
 | 10 | V1 | 1.03 ± 0.05 | 100.00 ± 0.00 |
 | 10 | V2 | 1.05 ± 0.12 | 100.00 ± 0.00 |
 | 10 | V3 | 1.01 ± 0.14 | 100.00 ± 0.00 |
+| 10 | V4 | 1.08 ± 0.05 | 100.00 ± 0.00 |
+| 10 | V5 | 1.06 ± 0.09 | 100.00 ± 0.00 |
+| 10 | V6 | 0.95 ± 0.10 | 100.00 ± 0.00 |
 | 20 | V0 | 3.16 ± 1.58 | 99.87 ± 0.23 |
 | 20 | V1 | 1.49 ± 0.19 | 100.00 ± 0.00 |
 | 20 | V2 | 1.50 ± 0.09 | 100.00 ± 0.00 |
 | 20 | V3 | 1.73 ± 0.09 | 100.00 ± 0.00 |
+| 20 | V4 | 1.81 ± 0.39 | 100.00 ± 0.00 |
+| 20 | V5 | 1.59 ± 0.17 | 100.00 ± 0.00 |
+| 20 | V6 | 1.35 ± 0.21 | 100.00 ± 0.00 |
 | 50 | V0 | 30.11 ± 11.93 | 25.57 ± 6.40 |
 | 50 | V1 | 3.40 ± 1.78 | 99.47 ± 0.21 |
 | 50 | V2 | 13.59 ± 4.86 | 87.93 ± 2.25 |
 | 50 | V3 | 22.95 ± 5.59 | 87.53 ± 5.40 |
+| 50 | V4 | 3.71 ± 2.85 | 99.03 ± 0.81 |
+| 50 | V5 | 5.58 ± 1.30 | 95.93 ± 2.99 |
+| 50 | V6 | 1.31 ± 0.25 | 99.97 ± 0.06 |
 
-À N=10 et N=20, les quatre variantes restent proches de l'oracle et livrent
+À N=10 et N=20, les sept variantes restent proches de l'oracle et livrent
 presque tous les paquets. À N=50, V0 se dégrade nettement : son taux de
 livraison moyen tombe à environ 26 %. V1 conserve près de 99.5 % de livraison
 et un écart oracle d'environ 3.4 %. V2 et V3 n'émettent pas d'action invalide,
 mais livrent moins de paquets que V1; leurs actions valides peuvent encore
-former des boucles jusqu'à la limite de l'épisode.
+former des boucles jusqu'à la limite de l'épisode. V4 reste équivalent à V1, V5 livre
+un peu moins de paquets, et V6 obtient les meilleurs résultats.
 
 Le délai moyen seul peut donner une impression trompeuse à N=50 : V0 a un délai
 moyen parmi les paquets livrés d'environ 13.57, mais la plupart des paquets ne
@@ -113,17 +126,15 @@ V0/V1. Le temps réel dépend aussi de l'ordinateur utilisé.
 
 ![Comparaison des variantes](results/figures/comparaison_variantes.png)
 
-- [Écart à l'oracle](results/figures/oracle_gap_vs_nodes.png)
-- [Taux de livraison](results/figures/delivery_rate_vs_nodes.png)
-- [Délai moyen des livraisons](results/figures/mean_delay_vs_nodes.png)
-- [Écart à Dijkstra statique](results/figures/static_gap_vs_nodes.png)
-- [Nombre de paramètres](results/figures/parameters_vs_nodes.png)
-- [Temps d'entraînement](results/figures/training_time_vs_nodes.png)
+- [Courbes d'apprentissage](results/figures/courbes_apprentissage.png)
+- [Paramètres et temps d'entraînement](results/figures/cout_variantes.png)
+- [Transfert de V6 vers d'autres tailles](results/figures/transfert_tailles_v6.png)
+- [Transfert de V6 vers d'autres topologies](results/figures/transfert_topologies_v6.png)
 
 ## Fichiers de résultats
 
 Chaque `results/<variante>_N<n>_seed<graine>_final.json` contient les métriques
-finales et la courbe de validation d'une exécution. `results/summary.json`
+finales et la courbe de validation d'une exécution. `results/comparaison_variantes.csv`
 regroupe les statistiques agrégées. Les poids `.pt` peuvent être chargés pour
 reprendre ou examiner un modèle, mais ne sont pas nécessaires pour lire les
 comparaisons.
@@ -148,14 +159,8 @@ interne ne coûte aucun saut. Le score du voisin choisi vise la récompense du s
 la meilleure valeur cible de zone accessible dans l'état suivant, actualisée par gamma.
 La cible d'un saut terminal est sa récompense.
 
-Dans la section **Routage hiérarchique à partir de V1** du notebook, activer
-`LANCER_ZONES` pour entraîner sur CPU les tailles 10, 20 et 50 avec les graines 1, 2
-et 3. Chaque exécution reprend le budget commun de 300 000 décisions, les validations
-de 200 épisodes et le test final de 1 000 épisodes. Les résultats terminés sont
-réutilisés et les checkpoints permettent la reprise. Les modèles et les JSON sont
-enregistrés dans `results/zones/`. La cellule de comparaison lit également les
-résultats V1 du groupe et produit `results/zones/comparaison_v1_zones.csv` et
-`results/figures/v1_zones.png` (moyenne et écart-type sur trois graines).
+Cette variante correspond à V5 dans le notebook et dans `results/`. Pour l'entraîner,
+mettre `A_ENTRAINER = ['v5']` dans la section 9. Les exécutions terminées sont réutilisées.
 
 ### Mesures de la comparaison V1 et zones
 
