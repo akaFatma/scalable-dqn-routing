@@ -1,0 +1,7 @@
+torch
+numpy
+pandas
+gymnasium>=1.0
+networkx>=3.2
+matplotlib>=3.8
+jupyterlab
